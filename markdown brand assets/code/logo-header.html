@@ -1,0 +1,39 @@
+<!--
+  Logo voor de koptekst van Napoleons Nachtkastje.
+  Het beeldmerk staat inline als SVG (scherp op elk scherm, geen extra bestand),
+  de naam is echte tekst in Bebas Neue (leesbaar voor zoekmachines en schermlezers).
+  Vereist: tokens.css en de lettertypes uit head-snippet.html.
+-->
+<a class="nn-logo" href="/" aria-label="Napoleons Nachtkastje, naar de homepage">
+  <svg class="nn-logo__beeldmerk" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="hoed-hdr" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="116" y2="0"><stop offset="0.00" stop-color="#FEBE00"/><stop offset="0.50" stop-color="#FE8900"/><stop offset="1.00" stop-color="#FB372D"/></linearGradient><linearGradient id="boek1-hdr" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0.00" stop-color="#FB372D"/><stop offset="1.00" stop-color="#D11AB6"/></linearGradient><linearGradient id="boek2-hdr" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="104" y2="0"><stop offset="0.00" stop-color="#D11AB6"/><stop offset="1.00" stop-color="#7E55A8"/></linearGradient><linearGradient id="boek3-hdr" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="102" y2="0"><stop offset="0.00" stop-color="#7E55A8"/><stop offset="1.00" stop-color="#03BBFB"/></linearGradient><mask id="m-hdr" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62 Z" fill="#fff"/><rect x="14" y="80" width="92" height="11" rx="2" fill="#fff"/><rect x="22" y="94" width="82" height="11" rx="2" fill="#fff"/><rect x="12" y="108" width="90" height="10" rx="2" fill="#fff"/><circle cx="60" cy="48" r="8" fill="#000"/><path d="M14 66 C30 68 40 60 47 47" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><path d="M106 66 C90 68 80 60 73 47" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><rect x="24" y="83" width="3" height="5" fill="#000"/><rect x="92" y="97" width="3" height="5" fill="#000"/><rect x="22" y="111" width="3" height="4" fill="#000"/></mask></defs><g mask="url(#m-hdr)"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62 Z" fill="url(#hoed-hdr)"/><rect x="14" y="80" width="92" height="11" rx="2" fill="url(#boek1-hdr)"/><rect x="22" y="94" width="82" height="11" rx="2" fill="url(#boek2-hdr)"/><rect x="12" y="108" width="90" height="10" rx="2" fill="url(#boek3-hdr)"/></g><circle cx="60" cy="48" r="3.5" fill="#03BBFB"/></svg>
+  <span class="nn-logo__naam"><span>Napoleons</span> <span>Nachtkastje</span></span>
+</a>
+
+<style>
+  .nn-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--kleur-krijt);
+    text-decoration: none;
+  }
+  .nn-logo__beeldmerk {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .nn-logo__naam {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  /* Op smalle schermen: naam op twee regels */
+  @media (max-width: 480px) {
+    .nn-logo__beeldmerk { width: 40px; height: 40px; }
+    .nn-logo__naam { font-size: 24px; }
+    .nn-logo__naam span { display: block; }
+  }
+  .nn-logo:hover .nn-logo__naam { color: var(--kleur-zonnegeel); }
+</style>

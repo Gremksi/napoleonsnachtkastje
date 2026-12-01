@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lid worden van de leesclub · Napoleons Nachtkastje</title>
+  <meta name="description" content="De Leestafel is een geschiedenisleesclub in Amstelveen. Zeven boeken per jaar, maximaal zes deelnemers per groep. Laat je e-mailadres achter en schuif aan.">
+
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#100E16">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <meta property="og:site_name" content="Napoleons Nachtkastje">
+  <meta property="og:title" content="Lid worden van de leesclub · Napoleons Nachtkastje">
+  <meta property="og:description" content="Een geschiedenisleesclub in Amstelveen. Zeven boeken per jaar, maximaal zes deelnemers per groep.">
+  <meta property="og:image" content="https://{{JOUWDOMEIN}}/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    try { if (localStorage.getItem('nn-thema') === 'licht') document.documentElement.dataset.thema = 'licht'; } catch (e) {}
+  </script>
+
+  <!-- Tailwind via CDN: alleen voor ontwikkeling. Compileer Tailwind vóór livegang. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nacht: 'var(--kleur-nacht)', vlak: 'var(--kleur-vlak)', 'vlak-hoog': 'var(--kleur-vlak-hoog)',
+            lijn: 'var(--kleur-lijn)', krijt: 'var(--kleur-krijt)', grijs: 'var(--kleur-grijs)',
+            zonnegeel: '#FEBE00', oranje: '#FE8900', koraal: '#FB372D', magenta: '#D11AB6',
+            paars: '#7E55A8', cyaan: '#03BBFB'
+          },
+          spacing: { r1: '4px', r2: '8px', r3: '16px', r4: '24px', r5: '40px', r6: '64px', r7: '96px' },
+          maxWidth: { pagina: '1200px', tekst: '68ch' },
+          fontFamily: { display: 'var(--font-display)', tekst: 'var(--font-tekst)', ui: 'var(--font-ui)' }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-r3 focus:p-r3 focus:bg-vlak-hoog focus:rounded-md">Naar de inhoud</a>
+
+  <!-- ===================== Koptekst ===================== -->
+  <header class="kop">
+    <div class="verloopbalk"></div>
+    <div class="wrap">
+      <div class="kop__binnen">
+        <div class="flex items-center gap-r3">
+          <a class="nn-logo" href="index.html" aria-label="Napoleons Nachtkastje, naar de homepage">
+            <svg class="nn-logo__beeldmerk" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="hoed-hdr" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="116" y2="0"><stop offset="0.00" stop-color="#FEBE00"/><stop offset="0.50" stop-color="#FE8900"/><stop offset="1.00" stop-color="#FB372D"/></linearGradient><linearGradient id="boek1-hdr" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0.00" stop-color="#FB372D"/><stop offset="1.00" stop-color="#D11AB6"/></linearGradient><linearGradient id="boek2-hdr" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="104" y2="0"><stop offset="0.00" stop-color="#D11AB6"/><stop offset="1.00" stop-color="#7E55A8"/></linearGradient><linearGradient id="boek3-hdr" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="102" y2="0"><stop offset="0.00" stop-color="#7E55A8"/><stop offset="1.00" stop-color="#03BBFB"/></linearGradient><mask id="m-hdr" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62 Z" fill="#fff"/><rect x="14" y="80" width="92" height="11" rx="2" fill="#fff"/><rect x="22" y="94" width="82" height="11" rx="2" fill="#fff"/><rect x="12" y="108" width="90" height="10" rx="2" fill="#fff"/><circle cx="60" cy="48" r="8" fill="#000"/><path d="M14 66 C30 68 40 60 47 47" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><path d="M106 66 C90 68 80 60 73 47" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><rect x="24" y="83" width="3" height="5" fill="#000"/><rect x="92" y="97" width="3" height="5" fill="#000"/><rect x="22" y="111" width="3" height="4" fill="#000"/></mask></defs><g mask="url(#m-hdr)"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62 Z" fill="url(#hoed-hdr)"/><rect x="14" y="80" width="92" height="11" rx="2" fill="url(#boek1-hdr)"/><rect x="22" y="94" width="82" height="11" rx="2" fill="url(#boek2-hdr)"/><rect x="12" y="108" width="90" height="10" rx="2" fill="url(#boek3-hdr)"/></g><circle cx="60" cy="48" r="3.5" fill="#03BBFB"/></svg>
+            <span class="nn-logo__naam"><span>Napoleons</span> <span>Nachtkastje</span></span>
+          </a>
+          <span class="leesclub-label hidden sm:inline-block">Leesclub</span>
+        </div>
+
+        <nav class="nav" aria-label="Hoofdmenu">
+          <a href="index.html#boeken">Boekentips</a>
+          <a href="index.html#naam">Over de naam</a>
+          <a href="index.html#leesclub" class="nav--leesclub">Leesclub</a>
+        </nav>
+
+        <div class="flex items-center gap-r2">
+          <button type="button" class="icoonknop" id="themaknop" aria-pressed="false">
+            <span class="sr-only" id="themalabel">Lichte weergave aanzetten</span>
+            <svg class="icoon-maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icoon-zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="icoonknop menuknop" id="menuknop" aria-expanded="false" aria-controls="menu">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="menu" id="menu" aria-label="Mobiel menu">
+        <a href="index.html#boeken">Boekentips</a>
+        <a href="index.html#naam">Over de naam</a>
+        <a href="index.html#leesclub" class="nav--leesclub">Leesclub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud">
+    <!-- ===================== Intro ===================== -->
+    <section class="leesclub" aria-labelledby="pagina-kop">
+      <div class="wrap py-r6 lg:py-r7">
+        <p class="meta"><a href="index.html#leesclub" class="link">← Terug naar de leesclub</a></p>
+        <p class="kicker mt-r4">De Leestafel · Amstelveen</p>
+        <h1 class="h1" id="pagina-kop">Schuif aan bij de leestafel</h1>
+        <p class="lead mt-r4 text-[20px] lg:text-[22px] leading-[1.55]">Een leesclub voor iedereen die van geschiedenis houdt. Zeven boeken per jaar, hooguit zes mensen aan tafel, en niemand die je achteraf overhoort.</p>
+        <p class="lead mt-r3" style="color:var(--kleur-grijs)">We komen gemiddeld om de zes weken bij elkaar in de bibliotheek van Amstelveen. In juli en augustus houden we zomerstop: dan lees je gewoon wat je zelf wilt.</p>
+
+        <h2 class="sr-only">Hoe het werkt</h2>
+        <div class="uitleg mt-r6">
+          <article class="uitleg__blok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>
+            <h3 class="h4 mt-r2">Wat we lezen</h3>
+            <p>Alles wat over geschiedenis gaat. Meestal geschiedenisboeken en biografieën, maar een goede historische roman sluiten we niet uit. Als het verhaal maar ergens op berust.</p>
+          </article>
+          <article class="uitleg__blok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h10M7 14h6"/><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12Z"/></svg>
+            <h3 class="h4 mt-r2">Hoe een avond eruitziet</h3>
+            <p>Gezellig, en toch over iets. Mensen met dezelfde passie voor geschiedenis wisselen van gedachten over het boek, en over alles waar het boek ze aan deed denken.</p>
+          </article>
+          <article class="uitleg__blok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/></svg>
+            <h3 class="h4 mt-r2">Waarom we het doen</h3>
+            <p>Kennis delen, nieuwe inzichten opdoen en geestverwanten leren kennen. Je gaat naar huis met een ander beeld van het verleden, en soms ook van je tafelgenoten.</p>
+          </article>
+          <article class="uitleg__blok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14.5 20a4.5 4.5 0 0 1 6.5-4"/></svg>
+            <h3 class="h4 mt-r2">Wie wat regelt</h3>
+            <p>De groep zelf. De leden maken onderling afspraken over hoe lang een bijeenkomst duurt, in welke volgorde de boeken aan bod komen en wie wanneer het gesprek leidt.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Aanmelden ===================== -->
+    <section class="sectie" id="aanmelden" aria-labelledby="aanmelden-kop">
+      <div class="wrap grid gap-r5 lg:grid-cols-[1fr_1fr] lg:items-start">
+        <div>
+          <p class="kicker">Van aanmelding tot aanschuiven</p>
+          <h2 class="h2" id="aanmelden-kop">Zo word je lid</h2>
+          <ol class="stappen mt-r5">
+            <li>
+              <div><h3 class="h4">Laat je e-mailadres achter</h3><p>Dan weten we dat je belangstelling hebt. Je zit nergens aan vast.</p></div>
+            </li>
+            <li>
+              <div><h3 class="h4">Maak kennis</h3><p>We spreken af om kennis te maken. Een groep van zes moet het samen een jaar lang gezellig hebben, dus kijken we eerst of er een goede klik is. Dat geldt voor beide kanten.</p></div>
+            </li>
+            <li>
+              <div><h3 class="h4">Schuif aan</h3><p>Klikt het, dan schuif je aan bij de volgende bijeenkomst. Zit de groep al vol, dan starten we een nieuwe groep met andere aanmelders. Niemand blijft op de gang staan.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="paneel grid gap-r4" id="interesseformulier" novalidate aria-labelledby="interesse-kop">
+          <div>
+            <h3 class="h3" id="interesse-kop">Ik ben geïnteresseerd</h3>
+            <p class="hulp mt-r1">Je mailprogramma opent met een kant-en-klaar bericht. Jij drukt op verzenden, wij nemen contact op.</p>
+          </div>
+
+          <div class="melding" id="melding" role="status" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+            <p id="meldingtekst"></p>
+          </div>
+
+          <div class="veld">
+            <label for="voornaam">Je voornaam <span class="optioneel">(optioneel)</span></label>
+            <input class="invoer" id="voornaam" name="voornaam" type="text" autocomplete="given-name">
+          </div>
+          <div class="veld">
+            <label for="email">E-mailadres</label>
+            <input class="invoer" id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-hulp email-fout">
+            <p class="hulp" id="email-hulp">Alleen om contact met je op te nemen over de leesclub. We delen het met niemand.</p>
+            <p class="fout" id="email-fout"></p>
+          </div>
+          <div class="flex flex-wrap gap-r3">
+            <button type="submit" class="knop knop--primair">Aanmelden</button>
+            <a href="#" data-mail data-onderwerp="Vraag over de leesclub" class="knop knop--secundair">Contact</a>
+          </div>
+          <p class="meta">Liever zelf mailen? <button type="button" class="toon-mail" data-mail-toon data-onderwerp="Aanmelding leesclub De Leestafel">Toon ons e-mailadres</button></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== Vragen ===================== -->
+    <section class="sectie sectie--vlak" aria-labelledby="vragen-kop">
+      <div class="wrap">
+        <p class="kicker">Goed om te weten</p>
+        <h2 class="h2" id="vragen-kop">Vragen die je misschien hebt</h2>
+        <div class="mt-r5">
+          <details class="vraag">
+            <summary>Moet ik veel van geschiedenis weten?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Nee. Nieuwsgierigheid is genoeg. Een diploma geschiedenis is optioneel, en wie er een heeft, mag het thuislaten.</p>
+          </details>
+          <details class="vraag">
+            <summary>Hoe kiezen we de boeken?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Deelnemers dragen boeken aan op de <a class="link" href="index.html#leesclub">leesclubpagina</a>. Daarna stemmen we. De groep spreekt zelf af in welke volgorde de gekozen boeken aan bod komen.</p>
+          </details>
+          <details class="vraag">
+            <summary>Hoe kom ik aan de boeken?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Die regel je zelf: lenen bij de bibliotheek, kopen bij de boekhandel, of als e-book of luisterboek. Bij het aandragen geven we aan waar een boek verkrijgbaar is.</p>
+          </details>
+          <details class="vraag">
+            <summary>Wat als de groep vol zit?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>Een groep telt hooguit zes deelnemers, zodat iedereen aan het woord komt. Zijn er genoeg nieuwe aanmelders, dan formeren we een nieuwe groep. Meld je dus gerust aan.</p>
+          </details>
+          <details class="vraag">
+            <summary>Wat gebeurt er met mijn e-mailadres?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>We gebruiken het alleen om contact met je op te nemen over de leesclub. Het staat nergens op de site en we delen het met niemand. Op verzoek verwijderen we het.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="voet">
+    <div class="wrap py-r6 grid gap-r5 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div>
+        <img src="logo/beeldmerk-verloop.svg" alt="" width="48" height="48">
+        <p class="h2 mt-r3" style="font-size:32px">Napoleons Nachtkastje</p>
+        <p class="meta mt-r2 max-w-[40ch]">Leesvoer voor lange avonden op Sint&#8209;Helena. Een plek voor geschiedenisboeken, met een leestafel in Amstelveen.</p>
+      </div>
+      <nav aria-label="Voettekst">
+        <p class="h4">Lezen</p>
+        <ul class="meta mt-r3 grid gap-r2" role="list">
+          <li><a href="index.html#boeken">Boekentips</a></li>
+          <li><a href="index.html#naam">Over de naam</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="h4">Leesclub</p>
+        <ul class="meta mt-r3 grid gap-r2" role="list">
+          <li><a href="index.html#leesclub">De Leestafel</a></li>
+          <li><a href="index.html#aandragen">Boek aandragen</a></li>
+          <li><a href="lid-worden.html">Lid worden</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="h4">Contact</p>
+        <ul class="meta mt-r3 grid gap-r2" role="list">
+          <li><a href="#" data-mail data-onderwerp="Contact via de website">Contact</a></li>
+          <li><button type="button" class="toon-mail" data-mail-toon>Toon e-mailadres</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap pb-r5">
+      <p class="meta border-t pt-r4" style="border-color:var(--kleur-lijn)">© 2026 Napoleons Nachtkastje. Gemaakt in Amstelveen, gelezen tot diep in de nacht.</p>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+  <script>
+  (() => {
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+    /* Thema-schakelaar */
+    const html = document.documentElement, themaknop = $('#themaknop'), themalabel = $('#themalabel');
+    const zetThema = (licht) => {
+      if (licht) html.dataset.thema = 'licht'; else delete html.dataset.thema;
+      themaknop.setAttribute('aria-pressed', String(licht));
+      themalabel.textContent = licht ? 'Donkere weergave aanzetten' : 'Lichte weergave aanzetten';
+      $('meta[name="theme-color"]').content = licht ? '#FFFFFF' : '#100E16';
+      try { localStorage.setItem('nn-thema', licht ? 'licht' : 'donker'); } catch (e) {}
+    };
+    zetThema(html.dataset.thema === 'licht');
+    themaknop.addEventListener('click', () => zetThema(html.dataset.thema !== 'licht'));
+
+    /* Mobiel menu */
+    const menuknop = $('#menuknop'), menu = $('#menu');
+    menuknop.addEventListener('click', () => { const open = menu.classList.toggle('open'); menuknop.setAttribute('aria-expanded', String(open)); });
+    $$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuknop.setAttribute('aria-expanded', 'false'); }));
+
+    /* Interesseformulier: opent het mailprogramma met een ingevuld bericht.
+       Wil je aanmeldingen automatisch ontvangen, koppel dan een formulierdienst of spreadsheet. */
+    const form = $('#interesseformulier'), email = $('#email'), fout = $('#email-fout');
+    const melding = $('#melding'), meldingtekst = $('#meldingtekst');
+    const foutIcoon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
+    const zetFout = (tekst) => {
+      email.setAttribute('aria-invalid', tekst ? 'true' : 'false');
+      fout.innerHTML = tekst ? foutIcoon + '<span>' + tekst + '</span>' : '';
+      fout.classList.toggle('zichtbaar', !!tekst);
+    };
+    email.addEventListener('input', () => { if (fout.classList.contains('zichtbaar')) zetFout(''); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const adres = email.value.trim();
+      const naam = $('#voornaam').value.trim();
+      if (!adres) { zetFout('Dit veld hebben we nodig om contact met je op te nemen.'); email.focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adres)) { zetFout('Dit lijkt geen geldig e-mailadres.'); email.focus(); return; }
+      zetFout('');
+      const onderwerp = 'Aanmelding leesclub De Leestafel';
+      const tekst = `Hallo,\n\nIk ben geïnteresseerd in de leesclub en maak graag kennis.\nJe kunt me bereiken op: ${adres}\n\nGroet,\n${naam || ''}`;
+      const { adres: mailadres, mailto } = window.nnContact;
+      window.location.href = mailto(onderwerp, tekst);
+      meldingtekst.innerHTML = `Je mailprogramma opent nu met een kant-en-klaar bericht. Verstuur het, dan nemen we contact met je op. Opent er niets? Mail dan naar <a class="link" href="${mailto(onderwerp)}">${mailadres()}</a>.`;
+      melding.classList.remove('zichtbaar'); void melding.offsetWidth; melding.classList.add('zichtbaar');
+      melding.focus({ preventScroll: true });
+    });
+  })();
+  </script>
+</body>
+</html>

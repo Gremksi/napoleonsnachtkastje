@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Napoleons Nachtkastje — Geschiedenisboeken voor lange avonden</title>
+  <meta name="description" content="Geschiedenisboeken ontdekken, lezen en bespreken. Van verrassende biografieën tot wereldgeschiedenis: leesvoer voor nieuwsgierige lezers.">
+  <meta property="og:title" content="Napoleons Nachtkastje">
+  <meta property="og:description" content="Geschiedenis die je wilt uitlezen.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="markdown brand assets/favicon/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --nacht:#100E16; --vlak:#1C1926; --vlak-hoog:#272236; --lijn:#3A3449;
+      --veldrand:#6E6782; --krijt:#F2EFF7; --grijs:#ABA5BA;
+      --geel:#FEBE00; --oranje:#FE8900; --koraal:#FB372D; --magenta:#D11AB6;
+      --magenta-hover:#B3149B; --magenta-licht:#F472E0; --paars-licht:#B99AE8;
+      --cyaan:#03BBFB; --cyaan-hover:#5DD3FF;
+      --merk:linear-gradient(120deg,#FEBE00 0%,#FE8900 22%,#FB372D 42%,#D11AB6 68%,#7E55A8 85%,#03BBFB 100%);
+      --leesclub:linear-gradient(120deg,#D11AB6 0%,#7E55A8 45%,#03BBFB 100%);
+      --display:"Bebas Neue","Arial Narrow",sans-serif;
+      --tekst:"Literata",Georgia,serif;
+      --ui:"Inter",system-ui,sans-serif;
+      --r1:4px; --r2:8px; --r3:16px; --r4:24px;
+    }
+    [data-thema="licht"] {
+      --nacht:#FFFFFF; --vlak:#F6F4F9; --vlak-hoog:#ECE8F3; --lijn:#E4E0EC;
+      --veldrand:#8F899C; --krijt:#1A1625; --grijs:#5F5A6B;
+      --magenta-licht:#A3128C; --paars-licht:#7E55A8;
+      color-scheme:light;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; background:var(--nacht); color:var(--krijt);
+      font:400 19px/1.7 var(--tekst); letter-spacing:.01em;
+      transition:background-color .25s ease,color .25s ease;
+    }
+    a { color:var(--magenta-licht); }
+    button,input,textarea,select { font:inherit; }
+    button,a,input,textarea,select { -webkit-tap-highlight-color:transparent; }
+    :focus-visible { outline:2px solid var(--geel); outline-offset:3px; }
+    .skip-link { position:absolute; left:-9999px; z-index:100; }
+    .skip-link:focus { left:16px; top:16px; background:var(--krijt); color:var(--nacht); padding:8px 16px; }
+    .container { width:min(1200px,calc(100% - 40px)); margin-inline:auto; }
+    .topline { height:4px; background:var(--merk); }
+    header { position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--nacht) 94%,transparent); backdrop-filter:blur(14px); border-bottom:1px solid var(--lijn); }
+    .nav { height:88px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .logo { display:inline-flex; align-items:center; gap:12px; color:var(--krijt); text-decoration:none; }
+    .logo svg { width:48px; height:48px; flex:none; }
+    .logo-name { font-family:var(--display); font-size:30px; line-height:.88; letter-spacing:.02em; text-transform:uppercase; }
+    .logo-name span { display:block; }
+    .logo:hover .logo-name { color:var(--geel); }
+    .nav-links { display:flex; align-items:center; gap:32px; margin-left:auto; }
+    .nav-links a { color:var(--krijt); text-decoration:none; font:600 15px/1.2 var(--ui); }
+    .nav-links a:hover { color:var(--geel); }
+    .nav-links a:active { transform:translateY(1px); }
+    .club-pill { display:inline-flex; align-items:center; gap:8px; background:var(--cyaan); color:#100E16; padding:8px 12px; border-radius:4px; font:400 18px/1 var(--display); letter-spacing:.05em; text-transform:uppercase; }
+    .theme-button,.menu-button { min-width:44px; height:44px; border:1px solid var(--lijn); border-radius:6px; background:var(--vlak); color:var(--krijt); display:grid; place-items:center; cursor:pointer; }
+    .theme-button:hover,.menu-button:hover { background:var(--vlak-hoog); }
+    .menu-button { display:none; }
+    .theme-button svg,.menu-button svg { width:20px; height:20px; }
+    .hero { position:relative; overflow:hidden; border-bottom:1px solid var(--lijn); }
+    .hero::before { content:""; position:absolute; width:600px; height:600px; right:-180px; top:-260px; opacity:.28; filter:blur(65px); background:radial-gradient(circle,#D11AB6 0 18%,#7E55A8 38%,#03BBFB 62%,transparent 70%); pointer-events:none; }
+    .hero-inner { min-height:600px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:64px; padding-block:64px; position:relative; }
+    .kicker { color:var(--geel); font:400 20px/1.2 var(--display); letter-spacing:.08em; text-transform:uppercase; }
+    h1,h2 { margin:0; font-family:var(--display); font-weight:400; letter-spacing:.01em; line-height:.98; text-transform:none; }
+    h1 { max-width:760px; font-size:72px; }
+    h1 em { font-style:normal; color:var(--geel); }
+    .hero-copy { max-width:620px; margin:24px 0 32px; font-size:21px; }
+    .actions { display:flex; flex-wrap:wrap; gap:16px; }
+    .button { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 24px; border-radius:6px; text-decoration:none; border:1px solid transparent; font:600 16px/1.2 var(--ui); cursor:pointer; transition:transform .18s cubic-bezier(.34,1.56,.64,1),background-color .18s ease; }
+    .button:hover { transform:translateY(-2px); }
+    .button:active { transform:translateY(0); }
+    .button-primary { background:var(--magenta); color:#fff; }
+    .button-primary:hover { background:var(--magenta-hover); }
+    .button-secondary { background:transparent; border:1.5px solid var(--krijt); color:var(--krijt); }
+    .button-secondary:hover { background:var(--vlak-hoog); }
+    .featured { width:100%; max-width:420px; justify-self:end; transform:rotate(1deg); }
+    .featured-label { display:flex; justify-content:space-between; margin-bottom:12px; font:600 13px/1.4 var(--ui); color:var(--grijs); text-transform:uppercase; letter-spacing:.05em; }
+    .featured-card { display:grid; grid-template-columns:150px 1fr; gap:24px; padding:24px; background:var(--vlak); border:1px solid var(--lijn); border-radius:6px; box-shadow:0 24px 60px rgb(0 0 0 / .18); }
+    .cover { aspect-ratio:2/3; width:100%; border-radius:4px; border:1px solid rgb(255 255 255 / .08); display:flex; flex-direction:column; justify-content:space-between; padding:14px 12px; background:linear-gradient(150deg,#F0C28C 0 12%,#AB6F43 12% 36%,#302A29 36% 72%,#D8D0B8 72%); overflow:hidden; }
+    [data-thema="licht"] .cover { border-color:rgb(16 14 22 / .12); }
+    .cover-mark { width:38px; height:38px; border:2px solid #F3EADB; border-radius:50%; display:grid; place-items:center; color:#F3EADB; font:600 18px/1 var(--ui); }
+    .cover-title { color:#fff8e8; font:400 29px/.9 var(--display); text-transform:uppercase; text-shadow:0 2px 12px rgb(0 0 0 / .25); }
+    .cover-author { color:#fff8e8; font:600 10px/1.2 var(--ui); text-transform:uppercase; letter-spacing:.08em; }
+    .featured-info { align-self:center; }
+    .featured-info h2 { font-size:38px; line-height:1.02; }
+    .featured-info .author { color:var(--grijs); font:400 14px/1.5 var(--ui); margin:8px 0 16px; }
+    .featured-info p { font-size:16px; line-height:1.55; margin:0 0 16px; }
+    .status { display:inline-flex; align-items:center; gap:7px; background:var(--vlak-hoog); color:var(--geel); border-radius:4px; padding:6px 8px; font:600 12px/1.2 var(--ui); text-transform:uppercase; letter-spacing:.04em; }
+    section { padding-block:96px; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:40px; }
+    .section-heading h2 { font-size:48px; }
+    .text-link { color:var(--magenta-licht); font:600 15px/1.4 var(--ui); text-decoration-thickness:1px; text-underline-offset:4px; }
+    .text-link:hover { text-decoration-thickness:3px; }
+    .books { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .book-card { position:relative; min-height:220px; background:var(--vlak); border:1px solid var(--lijn); border-radius:6px; padding:24px; overflow:hidden; }
+    .book-card::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:var(--merk); }
+    .book-card:hover { background:var(--vlak-hoog); transform:translateY(-4px); }
+    .book-card { transition:transform .18s cubic-bezier(.34,1.56,.64,1),background-color .18s ease; }
+    .book-card h3 { margin:16px 0 8px; font:600 21px/1.25 var(--ui); }
+    .book-card .author { color:var(--grijs); font:400 14px/1.5 var(--ui); }
+    .tag { display:inline-flex; color:var(--paars-licht); background:var(--vlak-hoog); border-radius:4px; padding:6px 8px; font:600 12px/1.2 var(--ui); text-transform:uppercase; letter-spacing:.05em; }
+    .book-card p { margin:16px 0 0; max-width:42ch; font-size:16px; line-height:1.55; }
+    .club-section { background:var(--vlak); border-block:1px solid var(--lijn); }
+    .club-inner { display:grid; grid-template-columns:.78fr 1.22fr; align-items:center; gap:64px; }
+    .club-copy .kicker { color:var(--cyaan); }
+    .club-copy h2 { font-size:48px; }
+    .club-copy p { max-width:52ch; }
+    .club-stages { display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--lijn); margin-top:32px; }
+    .club-stage { position:relative; padding:24px 8px 0 0; font:600 13px/1.35 var(--ui); color:var(--grijs); }
+    .club-stage::before { content:""; position:absolute; width:10px; height:10px; border-radius:50%; background:var(--lijn); left:0; top:-5px; }
+    .club-stage.active { color:var(--cyaan); }
+    .club-stage.active::before { background:var(--cyaan); box-shadow:0 0 0 4px var(--vlak); }
+    .club-board { background:var(--nacht); border:1px solid var(--lijn); border-radius:6px; overflow:hidden; }
+    .club-board-head { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 24px; background:linear-gradient(120deg,rgb(209 26 182 / .12),rgb(3 187 251 / .12)); border-bottom:1px solid var(--lijn); }
+    .club-board-head h3 { margin:0; font:600 21px/1.2 var(--ui); }
+    .club-board-head span { color:var(--cyaan); font:600 13px/1.2 var(--ui); }
+    .club-list { padding:8px 24px 24px; }
+    .club-item { display:grid; grid-template-columns:56px 1fr auto; gap:16px; align-items:center; padding:16px 0; border-bottom:1px solid var(--lijn); }
+    .club-item:last-child { border-bottom:0; }
+    .mini-cover { width:56px; height:84px; border-radius:3px; display:flex; align-items:end; padding:7px; font:400 12px/.9 var(--display); color:#fff; background:linear-gradient(160deg,#E6A85B 0 30%,#582F23 30% 70%,#BBAF96 70%); }
+    .club-item h4 { margin:0 0 4px; font:600 17px/1.25 var(--ui); }
+    .club-item p { margin:0; color:var(--grijs); font:400 14px/1.4 var(--ui); }
+    .vote-count { min-width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--lijn); border-radius:50%; color:var(--cyaan); font:600 14px/1 var(--ui); }
+    .club-actions { display:flex; gap:12px; margin-top:24px; }
+    .club-button { background:var(--cyaan); color:#100E16; }
+    .club-button:hover { background:var(--cyaan-hover); }
+    footer { background:var(--vlak); padding-block:40px; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    footer p { color:var(--grijs); font:400 14px/1.5 var(--ui); }
+    .footer-links { display:flex; gap:24px; }
+    .footer-links a { color:var(--geel); font:600 14px/1.4 var(--ui); text-decoration:none; }
+    .modal { width:min(680px,calc(100% - 32px)); max-height:calc(100vh - 32px); overflow:auto; border:1px solid var(--lijn); border-radius:6px; background:var(--nacht); color:var(--krijt); padding:0; }
+    .modal::backdrop { background:rgb(16 14 22 / .82); backdrop-filter:blur(6px); }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; padding:24px; border-bottom:1px solid var(--lijn); }
+    .modal-header h2 { font-size:38px; }
+    .close-button { width:44px; height:44px; border:1px solid var(--lijn); border-radius:6px; background:var(--vlak); color:var(--krijt); cursor:pointer; }
+    .form { display:grid; grid-template-columns:1fr 1fr; gap:16px 24px; padding:24px; }
+    .field { display:flex; flex-direction:column; gap:8px; }
+    .field-full { grid-column:1/-1; }
+    .field label { font:600 14px/1.3 var(--ui); }
+    .field input,.field select,.field textarea { width:100%; border:1px solid var(--veldrand); border-radius:6px; background:var(--vlak); color:var(--krijt); padding:12px; font:400 16px/1.4 var(--ui); }
+    .field textarea { min-height:116px; resize:vertical; }
+    .form-actions { grid-column:1/-1; display:flex; justify-content:flex-end; gap:12px; margin-top:8px; }
+    .success { display:none; padding:40px 24px; text-align:center; }
+    .success h3 { margin:0 0 8px; font:400 38px/1 var(--display); }
+    .success p { max-width:50ch; margin:0 auto 24px; }
+    [data-thema="licht"] .club-copy .kicker,[data-thema="licht"] .club-board-head span,[data-thema="licht"] .club-stage.active,[data-thema="licht"] .vote-count { color:#00699A; }
+    [data-thema="licht"] .club-button { background:#00699A; color:#fff; }
+    [data-thema="licht"] .club-button:hover { background:#00527a; }
+    @media (max-width:960px) {
+      .nav-links { display:none; position:absolute; top:92px; left:20px; right:20px; margin:0; padding:16px; background:var(--vlak); border:1px solid var(--lijn); border-radius:6px; flex-direction:column; align-items:stretch; }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:12px; }
+      .menu-button { display:grid; }
+      .hero-inner { grid-template-columns:1fr; gap:40px; }
+      .featured { justify-self:start; max-width:520px; }
+      .books { grid-template-columns:1fr 1fr; }
+      .club-inner { grid-template-columns:1fr; }
+    }
+    @media (max-width:640px) {
+      .container { width:min(100% - 32px,1200px); }
+      .nav { height:76px; }
+      .logo svg { width:40px; height:40px; }
+      .logo-name { font-size:24px; }
+      h1 { font-size:48px; }
+      .hero-inner { min-height:auto; padding-block:48px 56px; }
+      .hero-copy { font-size:18px; }
+      .featured-card { grid-template-columns:112px 1fr; gap:16px; padding:16px; }
+      .featured-info h2 { font-size:30px; }
+      section { padding-block:64px; }
+      .section-heading { align-items:start; flex-direction:column; margin-bottom:24px; }
+      .section-heading h2,.club-copy h2 { font-size:36px; }
+      .books { grid-template-columns:1fr; }
+      .club-stages { grid-template-columns:1fr 1fr; gap:24px 16px; }
+      .club-board-head { align-items:flex-start; }
+      .club-item { grid-template-columns:48px 1fr auto; }
+      .mini-cover { width:48px; height:72px; }
+      .footer-inner { align-items:flex-start; flex-direction:column; }
+      .form { grid-template-columns:1fr; }
+      .field-full { grid-column:auto; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+      .hero::before { opacity:.18; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#" aria-label="Napoleons Nachtkastje, naar de homepage">
+        <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="hoed" x1="4" y1="0" x2="116" y2="0"><stop stop-color="#FEBE00"/><stop offset=".5" stop-color="#FE8900"/><stop offset="1" stop-color="#FB372D"/></linearGradient>
+            <linearGradient id="b1" x1="14" y1="0" x2="106" y2="0"><stop stop-color="#FB372D"/><stop offset="1" stop-color="#D11AB6"/></linearGradient>
+            <linearGradient id="b2" x1="22" y1="0" x2="104" y2="0"><stop stop-color="#D11AB6"/><stop offset="1" stop-color="#7E55A8"/></linearGradient>
+            <linearGradient id="b3" x1="12" y1="0" x2="102" y2="0"><stop stop-color="#7E55A8"/><stop offset="1" stop-color="#03BBFB"/></linearGradient>
+            <mask id="m"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62Z" fill="#fff"/><rect x="14" y="80" width="92" height="11" rx="2" fill="#fff"/><rect x="22" y="94" width="82" height="11" rx="2" fill="#fff"/><rect x="12" y="108" width="90" height="10" rx="2" fill="#fff"/><circle cx="60" cy="48" r="8" fill="#000"/></mask>
+          </defs>
+          <g mask="url(#m)"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62Z" fill="url(#hoed)"/><rect x="14" y="80" width="92" height="11" rx="2" fill="url(#b1)"/><rect x="22" y="94" width="82" height="11" rx="2" fill="url(#b2)"/><rect x="12" y="108" width="90" height="10" rx="2" fill="url(#b3)"/></g>
+          <circle cx="60" cy="48" r="3.5" fill="#03BBFB"/>
+        </svg>
+        <span class="logo-name"><span>Napoleons</span><span>Nachtkastje</span></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Hoofdnavigatie">
+        <a href="#boeken">Boeken</a>
+        <a href="#leesclub">Leesclub</a>
+        <a href="#over">Over</a>
+        <span class="club-pill">Leesclub</span>
+      </nav>
+      <button class="menu-button" id="menu-button" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="theme-button" id="theme-button" type="button" aria-label="Licht thema kiezen">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="kicker">Leesvoer voor lange avonden</div>
+          <h1>Geschiedenis die je <em>wilt uitlezen.</em></h1>
+          <p class="hero-copy">Van keizerlijke reisbibliotheken tot vergeten volksopstanden: boeken die het verleden dichtbij brengen, zonder het met clichés te bedekken.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#boeken">Ontdek een boek</a>
+            <a class="button button-secondary" href="#leesclub">Naar de leestafel</a>
+          </div>
+        </div>
+        <aside class="featured" aria-label="Uitgelicht boek">
+          <div class="featured-label"><span>Deze maand</span><span>№ 01</span></div>
+          <article class="featured-card">
+            <div class="cover" role="img" aria-label="Omslag van Vergeten stad door Marieke van der Linden">
+              <span class="cover-mark">V</span>
+              <div>
+                <div class="cover-title">Vergeten stad</div>
+                <div class="cover-author">Marieke van der Linden</div>
+              </div>
+            </div>
+            <div class="featured-info">
+              <span class="status">Besproken</span>
+              <h2>Vergeten stad</h2>
+              <div class="author">Marieke van der Linden · 2025</div>
+              <p>Hoe één verdwenen Amsterdamse wijk ons vertelt wie er in de stad meetelde.</p>
+              <a class="text-link" href="#boeken">Lees de besprekking</a>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section id="boeken">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="kicker">Van de nachtkast</div>
+            <h2>Drie boeken om mee te beginnen</h2>
+          </div>
+          <a class="text-link" href="#leesclub">Bekijk de leesclublijst</a>
+        </div>
+        <div class="books">
+          <article class="book-card">
+            <span class="tag">Hedendaags</span>
+            <h3>De archieven van morgen</h3>
+            <div class="author">Anne van Dijk · 2024</div>
+            <p>Een heldere geschiedenis van hoe we vandaag herinneren — en wat daarvan blijft hangen.</p>
+          </article>
+          <article class="book-card">
+            <span class="tag">Negentiende eeuw</span>
+            <h3>Een revolutie in kabel</h3>
+            <div class="author">Tomás G. Ferreira · 2023</div>
+            <p>De telegraaf maakte de wereld kleiner, sneller en plotseling ook beter te controleren.</p>
+          </article>
+          <article class="book-card">
+            <span class="tag">Oudheid</span>
+            <h3>Geboren onder sterren</h3>
+            <div class="author">Dr. Laila Haddad · 2022</div>
+            <p>Wat sterrenkundigen, tempelhoudsters en zeilers ons vertellen over het oude Mesopotamië.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="club-section" id="leesclub">
+      <div class="container club-inner">
+        <div class="club-copy">
+          <div class="kicker">De leestafel</div>
+          <h2>Wat lezen we hierna?</h2>
+          <p>Jij bepaalt mee wat er op tafel komt. Draag een boek aan, lees wat anderen voorstellen en stem als de ronde opent.</p>
+          <div class="club-stages" aria-label="Voortgang van een leesclubronde">
+            <div class="club-stage">Aangedragen</div>
+            <div class="club-stage active">Op de stapel</div>
+            <div class="club-stage">Stem nu</div>
+            <div class="club-stage">Gekozen</div>
+            <div class="club-stage">Besproken</div>
+          </div>
+        </div>
+        <aside>
+          <div class="club-board">
+            <div class="club-board-head">
+              <h3>Op de stapel</h3>
+              <span>Stemmen sluiten 14 december</span>
+            </div>
+            <div class="club-list">
+              <article class="club-item">
+                <div class="mini-cover" aria-hidden="true">Atlas</div>
+                <div><h4>Atlas van verloren eilanden</h4><p>Aangedragen door Nina · 11 stemmen</p></div>
+                <span class="vote-count" aria-label="11 stemmen">11</span>
+              </article>
+              <article class="club-item">
+                <div class="mini-cover" aria-hidden="true" style="background:linear-gradient(160deg,#D6C087 0 28%,#7D9A8A 28% 66%,#26393D 66%)">Kooplieden</div>
+                <div><h4>Kooplieden van de Hanzestad</h4><p>Aangedragen door Bram · 8 stemmen</p></div>
+                <span class="vote-count" aria-label="8 stemmen">8</span>
+              </article>
+              <article class="club-item">
+                <div class="mini-cover" aria-hidden="true" style="background:linear-gradient(160deg,#C05D45 0 25%,#E4CFA2 25% 58%,#354B67 58%)">Het vuur</div>
+                <div><h4>Het vuur onder de stad</h4><p>Aangedragen door Sara · 6 stemmen</p></div>
+                <span class="vote-count" aria-label="6 stemmen">6</span>
+              </article>
+            </div>
+          </div>
+          <div class="club-actions">
+            <button class="button club-button" id="open-form" type="button">Boek aandragen</button>
+            <button class="button button-secondary" type="button" id="vote-button">Mijn stem uitbrengen</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer id="over">
+    <div class="container footer-inner">
+      <p>© 2026 Napoleons Nachtkastje · Geschiedenis die je wilt uitlezen.</p>
+      <div class="footer-links"><a href="#">Privacy</a><a href="#">Colofon</a><a href="mailto:hallo@napoleonsnachtkastje.nl">Contact</a></div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="book-modal" aria-labelledby="form-title">
+    <div class="modal-header">
+      <h2 id="form-title">Boek aandragen</h2>
+      <button class="close-button" id="close-form" type="button" aria-label="Sluiten">×</button>
+    </div>
+    <form class="form" id="book-form">
+      <div class="field"><label for="titel">Titel *</label><input id="titel" name="titel" required></div>
+      <div class="field"><label for="auteur">Auteur *</label><input id="auteur" name="auteur" required></div>
+      <div class="field"><label for="jaar">Jaar van verschijnen</label><input id="jaar" name="jaar" type="number" min="1000"></div>
+      <div class="field"><label for="periode">Periode *</label><select id="periode" name="periode" required><option value="">Kies een periode</option><option>Oudheid</option><option>Middeleeuwen</option><option>Vroegmoderne tijd</option><option>Negentiende eeuw</option><option>Twintigste eeuw</option><option>Na 1945 / hedendaags</option></select></div>
+      <div class="field field-full"><label for="reden">Waarom dit boek? *</label><textarea id="reden" name="reden" maxlength="500" required></textarea></div>
+      <div class="field"><label for="voornaam">Je voornaam *</label><input id="voornaam" name="voornaam" required></div>
+      <div class="field"><label for="email">E-mailadres *</label><input id="email" name="email" type="email" required></div>
+      <div class="form-actions"><button class="button button-secondary" id="cancel-form" type="button">Annuleren</button><button class="button club-button" type="submit">Boek aandragen</button></div>
+    </form>
+    <div class="success" id="success">
+      <h3>De stapel krijgt gezelschap.</h3>
+      <p>Dank je! Je voorstel ligt op de stapel. We hopen voor je dat het geen 900 pagina’s telt.</p>
+      <button class="button button-secondary" id="success-close" type="button">Terug naar de lijst</button>
+    </div>
+  </dialog>
+
+  <script>
+    const root=document.documentElement;
+    const themeButton=document.getElementById('theme-button');
+    const themeIcon=document.getElementById('theme-icon');
+    const savedTheme=localStorage.getItem('nn-theme');
+    if(savedTheme==='licht') root.dataset.thema='licht';
+    function updateTheme() {
+      const light=root.dataset.thema==='licht';
+      themeButton.setAttribute('aria-label',light?'Donker thema kiezen':'Licht thema kiezen');
+      themeIcon.innerHTML=light
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>';
+    }
+    updateTheme();
+    themeButton.addEventListener('click',()=>{
+      if(root.dataset.thema==='licht'){delete root.dataset.thema;localStorage.setItem('nn-theme','donker');}
+      else{root.dataset.thema='licht';localStorage.setItem('nn-theme','licht');}
+      updateTheme();
+    });
+    const menuButton=document.getElementById('menu-button');
+    const navLinks=document.getElementById('nav-links');
+    menuButton.addEventListener('click',()=>{
+      const open=navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded',String(open));
+      menuButton.setAttribute('aria-label',open?'Menu sluiten':'Menu openen');
+    });
+    navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+
+    const modal=document.getElementById('book-modal');
+    const form=document.getElementById('book-form');
+    const success=document.getElementById('success');
+    document.getElementById('open-form').addEventListener('click',()=>modal.showModal());
+    document.getElementById('close-form').addEventListener('click',()=>modal.close());
+    document.getElementById('cancel-form').addEventListener('click',()=>modal.close());
+    document.getElementById('success-close').addEventListener('click',()=>modal.close());
+    modal.addEventListener('click',(event)=>{if(event.target===modal)modal.close();});
+    form.addEventListener('submit',(event)=>{
+      event.preventDefault();
+      form.style.display='none';
+      success.style.display='block';
+    });
+    modal.addEventListener('close',()=>{setTimeout(()=>{form.reset();form.style.display='grid';success.style.display='none';},200);});
+    document.getElementById('vote-button').addEventListener('click',(event)=>{
+      event.currentTarget.textContent='Je stem is geteld';
+      event.currentTarget.disabled=true;
+    });
+  </script>
+</body>
+</html>

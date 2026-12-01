@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Napoleons Nachtkastje · Geschiedenis die je wilt uitlezen</title>
+  <meta name="description" content="Napoleons Nachtkastje bespreekt, tipt en verzamelt geschiedenisboeken. Met een eigen leestafel voor de leesclub in Amstelveen.">
+
+  <!-- Merk (uit head-snippet.html). Paden zijn relatief, zodat de site ook lokaal werkt. -->
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#100E16">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Delen op sociale media. Vervang {{JOUWDOMEIN}} en zet og-image.png in /img -->
+  <meta property="og:site_name" content="Napoleons Nachtkastje">
+  <meta property="og:title" content="Napoleons Nachtkastje · Geschiedenis die je wilt uitlezen">
+  <meta property="og:description" content="Geschiedenisboeken besproken en getipt, met een eigen leestafel voor de leesclub in Amstelveen.">
+  <meta property="og:image" content="https://{{JOUWDOMEIN}}/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Lettertypes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+
+  <!-- Thema vóór het tekenen zetten, zodat er geen flits ontstaat -->
+  <script>
+    try { if (localStorage.getItem('nn-thema') === 'licht') document.documentElement.dataset.thema = 'licht'; } catch (e) {}
+  </script>
+
+  <!-- Tailwind via CDN: alleen voor ontwikkeling. Compileer Tailwind vóór livegang. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nacht: 'var(--kleur-nacht)', vlak: 'var(--kleur-vlak)', 'vlak-hoog': 'var(--kleur-vlak-hoog)',
+            lijn: 'var(--kleur-lijn)', krijt: 'var(--kleur-krijt)', grijs: 'var(--kleur-grijs)',
+            zonnegeel: '#FEBE00', oranje: '#FE8900', koraal: '#FB372D', magenta: '#D11AB6',
+            paars: '#7E55A8', cyaan: '#03BBFB'
+          },
+          spacing: { r1: '4px', r2: '8px', r3: '16px', r4: '24px', r5: '40px', r6: '64px', r7: '96px' },
+          maxWidth: { pagina: '1200px', tekst: '68ch' },
+          fontFamily: { display: 'var(--font-display)', tekst: 'var(--font-tekst)', ui: 'var(--font-ui)' }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/stijl.css">
+</head>
+<body>
+  <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-r3 focus:p-r3 focus:bg-vlak-hoog focus:rounded-md">Naar de inhoud</a>
+
+  <!-- ===================== Koptekst ===================== -->
+  <header class="kop">
+    <div class="verloopbalk"></div>
+    <div class="wrap">
+      <div class="kop__binnen">
+        <a class="nn-logo" href="#top" aria-label="Napoleons Nachtkastje, naar de homepage">
+          <svg class="nn-logo__beeldmerk" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><linearGradient id="hoed-hdr" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="116" y2="0"><stop offset="0.00" stop-color="#FEBE00"/><stop offset="0.50" stop-color="#FE8900"/><stop offset="1.00" stop-color="#FB372D"/></linearGradient><linearGradient id="boek1-hdr" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="106" y2="0"><stop offset="0.00" stop-color="#FB372D"/><stop offset="1.00" stop-color="#D11AB6"/></linearGradient><linearGradient id="boek2-hdr" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="104" y2="0"><stop offset="0.00" stop-color="#D11AB6"/><stop offset="1.00" stop-color="#7E55A8"/></linearGradient><linearGradient id="boek3-hdr" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="102" y2="0"><stop offset="0.00" stop-color="#7E55A8"/><stop offset="1.00" stop-color="#03BBFB"/></linearGradient><mask id="m-hdr" maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="120"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62 Z" fill="#fff"/><rect x="14" y="80" width="92" height="11" rx="2" fill="#fff"/><rect x="22" y="94" width="82" height="11" rx="2" fill="#fff"/><rect x="12" y="108" width="90" height="10" rx="2" fill="#fff"/><circle cx="60" cy="48" r="8" fill="#000"/><path d="M14 66 C30 68 40 60 47 47" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><path d="M106 66 C90 68 80 60 73 47" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/><rect x="24" y="83" width="3" height="5" fill="#000"/><rect x="92" y="97" width="3" height="5" fill="#000"/><rect x="22" y="111" width="3" height="4" fill="#000"/></mask></defs><g mask="url(#m-hdr)"><path d="M4 62 C22 66 34 58 42 44 C50 30 56 26 60 26 C64 26 70 30 78 44 C86 58 98 66 116 62 C108 72 96 76 84 75 C74 73 66 72 60 72 C54 72 46 73 36 75 C24 76 12 72 4 62 Z" fill="url(#hoed-hdr)"/><rect x="14" y="80" width="92" height="11" rx="2" fill="url(#boek1-hdr)"/><rect x="22" y="94" width="82" height="11" rx="2" fill="url(#boek2-hdr)"/><rect x="12" y="108" width="90" height="10" rx="2" fill="url(#boek3-hdr)"/></g><circle cx="60" cy="48" r="3.5" fill="#03BBFB"/></svg>
+          <span class="nn-logo__naam"><span>Napoleons</span> <span>Nachtkastje</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Hoofdmenu">
+          <a href="#boeken">Boekentips</a>
+          <a href="#naam">Over de naam</a>
+          <a href="#leesclub" class="nav--leesclub">Leesclub</a>
+        </nav>
+
+        <div class="flex items-center gap-r2">
+          <button type="button" class="icoonknop" id="themaknop" aria-pressed="false">
+            <span class="sr-only" id="themalabel">Lichte weergave aanzetten</span>
+            <svg class="icoon-maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icoon-zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="icoonknop menuknop" id="menuknop" aria-expanded="false" aria-controls="menu">
+            <span class="sr-only">Menu</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="menu" id="menu" aria-label="Mobiel menu">
+        <a href="#boeken">Boekentips</a>
+        <a href="#naam">Over de naam</a>
+        <a href="#leesclub" class="nav--leesclub">Leesclub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhoud">
+    <!-- ===================== Hero ===================== -->
+    <section class="hero" id="top" aria-labelledby="hero-kop">
+      <div class="hero__gloed" aria-hidden="true"></div>
+      <div class="wrap grid items-center gap-r5 py-r6 lg:py-r7 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="kicker">Geschiedenisboeken · Leesclub Amstelveen</p>
+          <h1 class="h1" id="hero-kop">Geschiedenis die je wilt uitlezen</h1>
+          <p class="lead mt-r4 text-[20px] lg:text-[22px] leading-[1.55]">Napoleon was niet klein. Hij was gemiddeld lang en had slechte pers. Wij lezen de boeken die zulke misverstanden rechtzetten, en vertellen je welke de moeite waard zijn.</p>
+          <p class="hero__tagline mt-r3">Leesvoer voor lange avonden op Sint&#8209;Helena.</p>
+          <div class="mt-r5 flex flex-wrap gap-r3">
+            <a href="#leesclub" class="knop knop--primair">Naar de leesclub</a>
+            <a href="#boeken" class="knop knop--secundair">Bekijk de boekentips</a>
+          </div>
+        </div>
+        <div class="hidden lg:flex justify-center" aria-hidden="true">
+          <img src="logo/beeldmerk-verloop.svg" alt="" class="beeldmerk-groot" width="360" height="360">
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Boekentips ===================== -->
+    <section class="sectie sectie--vlak" id="boeken" aria-labelledby="boeken-kop">
+      <div class="wrap">
+        <div class="grid gap-r4 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p class="kicker">Op het nachtkastje</p>
+            <h2 class="h2" id="boeken-kop">Zes boeken, zes tijdperken</h2>
+            <p class="lead mt-r3">Van het Forum Romanum tot de Muur. Eén boek per periode, gekozen omdat het goed geschreven is én klopt. Kies een periode, of lees ze allemaal en gun jezelf een lange winter.</p>
+          </div>
+        </div>
+
+        <div class="filters mt-r5" role="group" aria-label="Filter op periode">
+          <button type="button" class="filter" aria-pressed="true" data-periode="alle">Alle periodes</button>
+          <button type="button" class="filter" aria-pressed="false" data-periode="Oudheid">Oudheid</button>
+          <button type="button" class="filter" aria-pressed="false" data-periode="Middeleeuwen">Middeleeuwen</button>
+          <button type="button" class="filter" aria-pressed="false" data-periode="Vroegmoderne tijd">Vroegmoderne tijd</button>
+          <button type="button" class="filter" aria-pressed="false" data-periode="Negentiende eeuw">Negentiende eeuw</button>
+          <button type="button" class="filter" aria-pressed="false" data-periode="Twintigste eeuw">Twintigste eeuw</button>
+          <button type="button" class="filter" aria-pressed="false" data-periode="Na 1945">Na 1945</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="filterstatus"></p>
+
+        <!-- Omslagen zijn typografische plaatshouders. Vervang ze door omslagen die de uitgever beschikbaar stelt. -->
+        <div class="boeken mt-r5" id="boekenlijst">
+          <article class="boekkaart verschijn" data-periode="Oudheid">
+            <div class="omslag omslag--1" role="img" aria-label="Plaatshouder voor de omslag van SPQR door Mary Beard"><span class="omslag__titel">SPQR</span><span class="omslag__auteur">Mary Beard</span></div>
+            <div>
+              <span class="tag">Oudheid</span>
+              <h3 class="h3 mt-r2"><em class="not-italic">SPQR</em></h3>
+              <p class="meta">Mary Beard · 2015</p>
+              <p class="boekkaart__pitch">Duizend jaar Rome, verteld door iemand die liever vragen stelt dan standbeelden poetst. Beard laat zien hoe weinig we zeker weten, en waarom dat juist spannend is.</p>
+            </div>
+          </article>
+
+          <article class="boekkaart verschijn" data-periode="Middeleeuwen">
+            <div class="omslag omslag--4" role="img" aria-label="Plaatshouder voor de omslag van De Bourgondiërs door Bart Van Loo"><span class="omslag__titel">De Bour&shy;gondiërs</span><span class="omslag__auteur">Bart Van Loo</span></div>
+            <div>
+              <span class="tag">Middeleeuwen</span>
+              <h3 class="h3 mt-r2"><em class="not-italic">De Bourgondiërs</em></h3>
+              <p class="meta">Bart Van Loo · 2019</p>
+              <p class="boekkaart__pitch">Hoe een handvol hertogen met feesten, huwelijken en oorlogen de Lage Landen aan elkaar naaide. Leest als een familiesaga met betere kostuums.</p>
+            </div>
+          </article>
+
+          <article class="boekkaart verschijn" data-periode="Vroegmoderne tijd">
+            <div class="omslag omslag--5" role="img" aria-label="Plaatshouder voor de omslag van Overvloed en onbehagen door Simon Schama"><span class="omslag__titel">Overvloed en onbehagen</span><span class="omslag__auteur">Simon Schama</span></div>
+            <div>
+              <span class="tag">Vroegmoderne tijd</span>
+              <h3 class="h3 mt-r2"><em class="not-italic">Overvloed en onbehagen</em></h3>
+              <p class="meta">Simon Schama · 1987</p>
+              <p class="boekkaart__pitch">De Gouden Eeuw door de ogen van een Brit die ons beter begrijpt dan ons lief is. Rijk, vroom en voortdurend bang dat het te mooi was om waar te zijn.</p>
+            </div>
+          </article>
+
+          <article class="boekkaart verschijn" data-periode="Negentiende eeuw">
+            <div class="omslag omslag--2" role="img" aria-label="Plaatshouder voor de omslag van Napoleon the Great door Andrew Roberts"><span class="omslag__titel">Napoleon the Great</span><span class="omslag__auteur">Andrew Roberts</span></div>
+            <div>
+              <span class="tag">Negentiende eeuw</span>
+              <h3 class="h3 mt-r2"><em class="not-italic">Napoleon the Great</em></h3>
+              <p class="meta">Andrew Roberts · 2014</p>
+              <p class="boekkaart__pitch">Roberts bewondert zijn hoofdpersoon openlijk. Dat maakt het boek omstreden, en onweerstaanbaar. De naamgever van deze site kon het zelf niet beter hebben bedacht.</p>
+            </div>
+          </article>
+
+          <article class="boekkaart verschijn" data-periode="Twintigste eeuw">
+            <div class="omslag omslag--3" role="img" aria-label="Plaatshouder voor de omslag van In Europa door Geert Mak"><span class="omslag__titel">In Europa</span><span class="omslag__auteur">Geert Mak</span></div>
+            <div>
+              <span class="tag">Twintigste eeuw</span>
+              <h3 class="h3 mt-r2"><em class="not-italic">In Europa</em></h3>
+              <p class="meta">Geert Mak · 2004</p>
+              <p class="boekkaart__pitch">Een jaar lang reizen langs de plekken waar de twintigste eeuw gebeurde. Dik, ja. Maar je merkt pas bij het register dat je er doorheen bent.</p>
+            </div>
+          </article>
+
+          <article class="boekkaart verschijn" data-periode="Na 1945">
+            <div class="omslag omslag--6" role="img" aria-label="Plaatshouder voor de omslag van Postwar door Tony Judt"><span class="omslag__titel">Postwar</span><span class="omslag__auteur">Tony Judt</span></div>
+            <div>
+              <span class="tag">Na 1945</span>
+              <h3 class="h3 mt-r2"><em class="not-italic">Postwar</em></h3>
+              <p class="meta">Tony Judt · 2005</p>
+              <p class="boekkaart__pitch">Hoe Europa uit het puin kroop en zichzelf opnieuw uitvond. Scherp, eigenwijs en nog altijd het beste antwoord op de vraag hoe we hier zijn gekomen.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Over de naam ===================== -->
+    <section class="sectie" id="naam" aria-labelledby="naam-kop">
+      <div class="wrap grid gap-r5 lg:grid-cols-[1fr_1fr] lg:items-start">
+        <div>
+          <p class="kicker">Over de naam</p>
+          <h2 class="h2" id="naam-kop">Wat lag er op zijn nachtkastje?</h2>
+        </div>
+        <div>
+          <blockquote class="citaat">
+            <p>Napoleon was een fanatieke lezer. Hij nam zelfs een reisbibliotheek mee op veldtocht. Wij hebben minder ambitie en meer tijd.</p>
+          </blockquote>
+          <p class="lead mt-r4">Napoleons Nachtkastje is een plek voor mensen die geschiedenis liever lezen dan scrollen. We bespreken klassiekers en nieuwe titels, populair en wetenschappelijk. Je hoeft geen historicus te zijn. Wel nieuwsgierig.</p>
+        </div>
+      </div>
+
+      <div class="wrap mt-r6">
+        <ul class="grid gap-r2 sm:grid-cols-2 lg:grid-cols-4" role="list">
+          <li class="waarde verschijn">
+            <span class="waarde__nr" aria-hidden="true">01</span>
+            <h3 class="h4 mt-r2">Nieuwsgierig</h3>
+            <p class="meta mt-r2">We beginnen bij een vraag of een verrassend detail, niet bij een jaartal.</p>
+          </li>
+          <li class="waarde verschijn">
+            <span class="waarde__nr" aria-hidden="true">02</span>
+            <h3 class="h4 mt-r2">Betrouwbaar</h3>
+            <p class="meta mt-r2">Feiten kloppen, bronnen zijn na te gaan, en we zeggen het als iets omstreden is.</p>
+          </li>
+          <li class="waarde verschijn">
+            <span class="waarde__nr" aria-hidden="true">03</span>
+            <h3 class="h4 mt-r2">Gastvrij</h3>
+            <p class="meta mt-r2">Iedereen die graag leest is welkom. Een diploma geschiedenis is optioneel.</p>
+          </li>
+          <li class="waarde verschijn">
+            <span class="waarde__nr" aria-hidden="true">04</span>
+            <h3 class="h4 mt-r2">Met een knipoog</h3>
+            <p class="meta mt-r2">We nemen het onderwerp serieus, onszelf iets minder.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Leesclub: De Leestafel ===================== -->
+    <section class="leesclub sectie" id="leesclub" aria-labelledby="leesclub-kop">
+      <div class="wrap">
+        <p class="mb-r3"><span class="leesclub-label">Leesclub</span> <span class="meta ml-r2">De Leestafel · Amstelveen</span></p>
+        <h2 class="h2" id="leesclub-kop">Wat lezen we hierna?</h2>
+        <p class="lead mt-r3">De Leestafel is er voor iedereen die van geschiedenis houdt. We komen eens per zes weken bij elkaar in de bibliotheek van Amstelveen, met een boek en een mening.</p>
+        <p class="lead mt-r3">Jij bepaalt mee wat er op tafel komt. Draag een boek aan, lees wat anderen voorstellen en stem als de ronde opent.</p>
+        <div class="mt-r4">
+          <a href="lid-worden.html" class="knop knop--primair">Lid worden?</a>
+        </div>
+
+        <!-- Route van een boek -->
+        <h3 class="h3 mt-r6">De weg van een boek</h3>
+        <ol class="route mt-r4">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--kleur-grijs)"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <div><p class="h4">Aangedragen</p><p class="meta">Net binnen</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--kleur-paars-licht)"><path d="M4 19h16M5 15h14M6 11h12M5 7h14"/></svg>
+            <div><p class="h4">Op de stapel</p><p class="meta">Wacht op de stemronde</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--leesclub-accent)"><path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10 8h4"/></svg>
+            <div><p class="h4">In de stemronde</p><p class="meta">Stem nu</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--accent-geel)"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+            <div><p class="h4">Gekozen</p><p class="meta">Volgende boek</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+            <div><p class="h4">Gelezen</p><p class="meta">Besproken aan tafel</p></div>
+          </li>
+        </ol>
+
+        <!-- Stapel met voorstellen -->
+        <div class="mt-r6 flex flex-wrap items-end justify-between gap-r3">
+          <h3 class="h3">Op de stapel</h3>
+          <p class="meta" id="stapelteller" aria-live="polite"></p>
+        </div>
+        <div id="stapel" class="mt-r4 grid gap-r4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- Aandraagformulier -->
+        <div class="mt-r6 grid gap-r5 lg:grid-cols-[1.6fr_1fr] lg:items-start" id="aandragen">
+          <form class="paneel grid gap-r4" id="aandraagformulier" novalidate aria-labelledby="form-kop">
+            <div>
+              <h3 class="h3" id="form-kop">Boek aandragen</h3>
+              <p class="hulp mt-r1">Velden zonder "optioneel" zijn verplicht.</p>
+            </div>
+
+            <div class="melding" id="melding" role="status" tabindex="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+              <p id="meldingtekst"></p>
+            </div>
+
+            <div class="grid gap-r4 sm:grid-cols-2">
+              <div class="veld">
+                <label for="titel">Titel</label>
+                <input class="invoer" id="titel" name="titel" type="text" required autocomplete="off" aria-describedby="titel-fout">
+                <p class="fout" id="titel-fout"></p>
+              </div>
+              <div class="veld">
+                <label for="auteur">Auteur</label>
+                <input class="invoer" id="auteur" name="auteur" type="text" required autocomplete="off" aria-describedby="auteur-fout">
+                <p class="fout" id="auteur-fout"></p>
+              </div>
+            </div>
+
+            <div class="grid gap-r4 sm:grid-cols-2">
+              <div class="veld">
+                <label for="jaar">Jaar van verschijnen <span class="optioneel">(optioneel)</span></label>
+                <input class="invoer" id="jaar" name="jaar" type="number" inputmode="numeric" min="1000" max="2100">
+              </div>
+              <div class="veld">
+                <label for="paginas">Aantal pagina's, ongeveer <span class="optioneel">(optioneel)</span></label>
+                <input class="invoer" id="paginas" name="paginas" type="number" inputmode="numeric" min="1" aria-describedby="paginas-hulp">
+                <p class="hulp" id="paginas-hulp">Zodat niemand schrikt.</p>
+              </div>
+            </div>
+
+            <div class="grid gap-r4 sm:grid-cols-2">
+              <div class="veld">
+                <label for="periode">Periode</label>
+                <select class="invoer" id="periode" name="periode" required aria-describedby="periode-fout">
+                  <option value="">Kies een periode</option>
+                  <option>Oudheid</option>
+                  <option>Middeleeuwen</option>
+                  <option>Vroegmoderne tijd (1500–1800)</option>
+                  <option>Negentiende eeuw</option>
+                  <option>Twintigste eeuw</option>
+                  <option>Na 1945 / hedendaags</option>
+                  <option>Overspant meerdere periodes</option>
+                </select>
+                <p class="fout" id="periode-fout"></p>
+              </div>
+              <div class="veld">
+                <label for="regio">Regio <span class="optioneel">(optioneel)</span></label>
+                <select class="invoer" id="regio" name="regio">
+                  <option value="">Kies een regio</option>
+                  <option>Nederland &amp; België</option>
+                  <option>Europa</option>
+                  <option>Midden-Oosten</option>
+                  <option>Azië</option>
+                  <option>Afrika</option>
+                  <option>Amerika's</option>
+                  <option>Wereldwijd</option>
+                </select>
+              </div>
+            </div>
+
+            <fieldset class="veld" aria-describedby="taal-fout">
+              <legend>Taal</legend>
+              <div class="keuzes">
+                <label class="keuze"><input type="radio" name="taal" value="Nederlands" required> Nederlands</label>
+                <label class="keuze"><input type="radio" name="taal" value="Engels"> Engels</label>
+                <label class="keuze"><input type="radio" name="taal" value="Vertaling beschikbaar"> Vertaling beschikbaar</label>
+              </div>
+              <p class="fout" id="taal-fout"></p>
+            </fieldset>
+
+            <fieldset class="veld">
+              <legend>Verkrijgbaar via <span class="optioneel">(optioneel)</span></legend>
+              <div class="keuzes">
+                <label class="keuze"><input type="checkbox" name="via" value="Bibliotheek Amstelveen"> Bibliotheek Amstelveen</label>
+                <label class="keuze"><input type="checkbox" name="via" value="E-book"> E-book</label>
+                <label class="keuze"><input type="checkbox" name="via" value="Luisterboek"> Luisterboek</label>
+                <label class="keuze"><input type="checkbox" name="via" value="Boekhandel"> Boekhandel</label>
+              </div>
+            </fieldset>
+
+            <div class="veld">
+              <label for="waarom">Waarom dit boek?</label>
+              <p class="hulp" id="waarom-hulp">Overtuig ons in een paar zinnen. Geen samenvatting, wel waarom het de moeite waard is.</p>
+              <textarea class="invoer" id="waarom" name="waarom" maxlength="500" required aria-describedby="waarom-hulp waarom-fout waarom-teller"></textarea>
+              <div class="flex justify-between gap-r3">
+                <p class="fout" id="waarom-fout"></p>
+                <p class="teller ml-auto" id="waarom-teller">0 / 500</p>
+              </div>
+            </div>
+
+            <div class="grid gap-r4 sm:grid-cols-2">
+              <div class="veld">
+                <label for="voornaam">Je voornaam</label>
+                <input class="invoer" id="voornaam" name="voornaam" type="text" required autocomplete="given-name" aria-describedby="voornaam-hulp voornaam-fout">
+                <p class="hulp" id="voornaam-hulp">Wordt getoond bij je voorstel.</p>
+                <p class="fout" id="voornaam-fout"></p>
+              </div>
+              <div class="veld">
+                <label for="email">E-mailadres</label>
+                <input class="invoer" id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-hulp email-fout">
+                <p class="hulp" id="email-hulp">Alleen voor de organisatie, nooit zichtbaar voor anderen.</p>
+                <p class="fout" id="email-fout"></p>
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="knop knop--leesclub">Boek aandragen</button>
+            </div>
+          </form>
+
+          <aside class="paneel" aria-labelledby="spelregels-kop">
+            <h3 class="h3" id="spelregels-kop">Spelregels</h3>
+            <ul class="spelregels mt-r4">
+              <li><span aria-hidden="true">1</span><span>Maximaal twee voorstellen per deelnemer per ronde.</span></li>
+              <li><span aria-hidden="true">2</span><span>Het boek is in het Nederlands of Engels verkrijgbaar.</span></li>
+              <li><span aria-hidden="true">3</span><span>Het staat nog niet op de lijst. Het formulier waarschuwt als je een titel invult die er al op staat.</span></li>
+              <li><span aria-hidden="true">4</span><span>Als de stemronde sluit, wint het boek met de meeste stemmen. We maken de sluitingsdatum vooraf bekend.</span></li>
+            </ul>
+            <hr class="my-r4 border-0 h-px" style="background:var(--kleur-lijn)">
+            <h4 class="h4">Privacy</h4>
+            <p class="meta mt-r2">Op de site staat alleen je voornaam. Je e-mailadres blijft bij de organisatie en verwijderen we op verzoek, of als de club ophoudt te bestaan. Geen trackers aan deze tafel.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="voet">
+    <div class="wrap py-r6 grid gap-r5 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div>
+        <img src="logo/beeldmerk-verloop.svg" alt="" width="48" height="48">
+        <p class="h2 mt-r3" style="font-size:32px">Napoleons Nachtkastje</p>
+        <p class="meta mt-r2 max-w-[40ch]">Leesvoer voor lange avonden op Sint-Helena. Een plek voor geschiedenisboeken, met een leestafel in Amstelveen.</p>
+      </div>
+      <nav aria-label="Voettekst">
+        <p class="h4">Lezen</p>
+        <ul class="meta mt-r3 grid gap-r2" role="list">
+          <li><a href="#boeken">Boekentips</a></li>
+          <li><a href="#naam">Over de naam</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="h4">Leesclub</p>
+        <ul class="meta mt-r3 grid gap-r2" role="list">
+          <li><a href="#leesclub">De Leestafel</a></li>
+          <li><a href="#aandragen">Boek aandragen</a></li>
+          <li><a href="lid-worden.html">Lid worden</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="h4">Contact</p>
+        <ul class="meta mt-r3 grid gap-r2" role="list">
+          <li><a href="#" data-mail data-onderwerp="Contact via de website">Contact</a></li>
+          <li><button type="button" class="toon-mail" data-mail-toon>Toon e-mailadres</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap pb-r5">
+      <p class="meta border-t pt-r4" style="border-color:var(--kleur-lijn)">© 2026 Napoleons Nachtkastje. Gemaakt in Amstelveen, gelezen tot diep in de nacht.</p>
+    </div>
+  </footer>
+
+  <script src="js/contact.js"></script>
+  <script>
+  (() => {
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+    /* ---------- Thema-schakelaar ---------- */
+    const html = document.documentElement;
+    const themaknop = $('#themaknop');
+    const themalabel = $('#themalabel');
+    const zetThema = (licht) => {
+      if (licht) html.dataset.thema = 'licht'; else delete html.dataset.thema;
+      themaknop.setAttribute('aria-pressed', String(licht));
+      themalabel.textContent = licht ? 'Donkere weergave aanzetten' : 'Lichte weergave aanzetten';
+      $('meta[name="theme-color"]').content = licht ? '#FFFFFF' : '#100E16';
+      try { localStorage.setItem('nn-thema', licht ? 'licht' : 'donker'); } catch (e) {}
+    };
+    zetThema(html.dataset.thema === 'licht');
+    themaknop.addEventListener('click', () => zetThema(html.dataset.thema !== 'licht'));
+
+    /* ---------- Mobiel menu ---------- */
+    const menuknop = $('#menuknop'), menu = $('#menu');
+    menuknop.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuknop.setAttribute('aria-expanded', String(open));
+    });
+    $$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuknop.setAttribute('aria-expanded', 'false'); }));
+
+    /* ---------- Periodefilter ---------- */
+    const filters = $$('.filter');
+    const kaarten = $$('#boekenlijst .boekkaart');
+    filters.forEach(f => f.addEventListener('click', () => {
+      const p = f.dataset.periode;
+      filters.forEach(x => x.setAttribute('aria-pressed', String(x === f)));
+      let n = 0;
+      kaarten.forEach(k => { const toon = p === 'alle' || k.dataset.periode === p; k.hidden = !toon; if (toon) { n++; k.classList.add('in-beeld'); } });
+      $('#filterstatus').textContent = n === 1 ? '1 boek getoond' : `${n} boeken getoond`;
+    }));
+
+    /* ---------- Verschijnen bij scrollen ---------- */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(items => items.forEach(i => { if (i.isIntersecting) { i.target.classList.add('in-beeld'); io.unobserve(i.target); } }), { threshold: 0.15 });
+      $$('.verschijn').forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+    } else {
+      $$('.verschijn').forEach(el => el.classList.add('in-beeld'));
+    }
+
+    /* ---------- Leesclub: stapel en formulier ----------
+       Demo: voorstellen worden in deze browser bewaard (localStorage).
+       Voor echt gebruik is een backend nodig (spreadsheet of database). */
+    const OPSLAG = 'nn-leestafel-voorstellen';
+    const laad = () => { try { return JSON.parse(localStorage.getItem(OPSLAG)) || []; } catch (e) { return []; } };
+    const bewaar = (lijst) => { try { localStorage.setItem(OPSLAG, JSON.stringify(lijst)); } catch (e) {} };
+    const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+
+    const stapel = $('#stapel');
+    const toonStapel = () => {
+      const lijst = laad();
+      $('#stapelteller').textContent = lijst.length ? (lijst.length === 1 ? 'Eén voorstel' : `${lijst.length} voorstellen`) : '';
+      if (!lijst.length) {
+        stapel.innerHTML = `<div class="stapel-leeg sm:col-span-2 lg:col-span-3"><p>De stapel is nog leeg. Iemand moet de eerste zijn: waarom jij niet?</p><a href="#aandragen" class="knop knop--leesclub mt-r3">Boek aandragen</a></div>`;
+        return;
+      }
+      stapel.innerHTML = lijst.slice().reverse().map(v => `
+        <article class="voorstel">
+          <div class="flex flex-wrap gap-r2">
+            <span class="status status--binnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Net binnen</span>
+            <span class="tag">${esc(v.periode.replace(/ \(.*\)/, ''))}</span>
+          </div>
+          <h4 class="h4"><em>${esc(v.titel)}</em></h4>
+          <p class="meta">${esc(v.auteur)}${v.jaar ? ' · ' + esc(v.jaar) : ''}${v.paginas ? ' · ca. ' + esc(v.paginas) + ' blz.' : ''}</p>
+          <p class="voorstel__waarom">${esc(v.waarom)}</p>
+          <p class="meta">Aangedragen door ${esc(v.voornaam)}</p>
+        </article>`).join('');
+    };
+    toonStapel();
+
+    const form = $('#aandraagformulier');
+    const melding = $('#melding'), meldingtekst = $('#meldingtekst');
+    const waarom = $('#waarom');
+    waarom.addEventListener('input', () => { $('#waarom-teller').textContent = `${waarom.value.length} / 500`; });
+
+    const foutIcoon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
+    const zetFout = (id, tekst) => {
+      const veld = form.elements[id];
+      const el = $(`#${id}-fout`);
+      if (veld && veld.setAttribute) veld.setAttribute('aria-invalid', tekst ? 'true' : 'false');
+      if (el) { el.innerHTML = tekst ? foutIcoon + '<span>' + tekst + '</span>' : ''; el.classList.toggle('zichtbaar', !!tekst); }
+    };
+    const toonMelding = (tekst, fout = false) => {
+      meldingtekst.innerHTML = tekst;
+      melding.classList.toggle('melding--fout', fout);
+      melding.classList.remove('zichtbaar'); void melding.offsetWidth; melding.classList.add('zichtbaar');
+      melding.focus({ preventScroll: true });
+      melding.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    };
+
+    // Titels die al op de site staan tellen ook als "al op de lijst"
+    const bestaandeTitels = kaarten.map(k => norm($('h3', k).textContent));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      melding.classList.remove('zichtbaar');
+      const d = new FormData(form);
+      const v = {
+        titel: (d.get('titel') || '').trim(), auteur: (d.get('auteur') || '').trim(),
+        jaar: (d.get('jaar') || '').trim(), paginas: (d.get('paginas') || '').trim(),
+        periode: d.get('periode') || '', regio: d.get('regio') || '', taal: d.get('taal') || '',
+        via: d.getAll('via'), waarom: (d.get('waarom') || '').trim(),
+        voornaam: (d.get('voornaam') || '').trim(), email: (d.get('email') || '').trim()
+      };
+      const leeg = 'Dit veld hebben we nodig om je voorstel te bekijken.';
+      const verplicht = ['titel', 'auteur', 'periode', 'taal', 'waarom', 'voornaam', 'email'];
+      let eersteFout = null;
+      verplicht.forEach(k => { const f = !v[k]; zetFout(k, f ? leeg : ''); if (f && !eersteFout) eersteFout = k; });
+      if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { zetFout('email', 'Dit lijkt geen geldig e-mailadres.'); eersteFout = eersteFout || 'email'; }
+      if (eersteFout) {
+        const el = eersteFout === 'taal' ? form.querySelector('input[name="taal"]') : form.elements[eersteFout];
+        el.focus();
+        return;
+      }
+
+      const lijst = laad();
+      const dubbel = lijst.find(x => norm(x.titel) === norm(v.titel));
+      if (dubbel || bestaandeTitels.includes(norm(v.titel))) {
+        const wie = dubbel ? esc(dubbel.voornaam) : 'de redactie';
+        toonMelding(`Dit boek is al aangedragen door ${wie}. Goede smaak komt kennelijk vaker voor. Je kunt het wel een stem geven.`, true);
+        return;
+      }
+      const vanMij = lijst.filter(x => x.email.toLowerCase() === v.email.toLowerCase()).length;
+      if (vanMij >= 2) {
+        toonMelding('Je hebt deze ronde al twee boeken aangedragen. Bewaar de rest voor de volgende keer.', true);
+        return;
+      }
+
+      lijst.push({ ...v, datum: new Date().toISOString() });
+      bewaar(lijst);
+      form.reset();
+      $('#waarom-teller').textContent = '0 / 500';
+      toonStapel();
+      toonMelding('Dank je! Je voorstel ligt op de stapel. We hopen voor je dat het geen 900 pagina\'s telt.');
+    });
+
+    // Fout weghalen zodra iemand het veld invult
+    form.addEventListener('input', (e) => { const n = e.target.name; if (n && $(`#${n}-fout`)?.classList.contains('zichtbaar') && e.target.value) zetFout(n, ''); });
+  })();
+  </script>
+</body>
+</html>
