@@ -1,0 +1,290 @@
+[
+  {
+    "thema": "donker",
+    "combinatie": "Krijt op Nacht (lopende tekst)",
+    "voor": "#F2EFF7",
+    "achter": "#100E16",
+    "ratio": 16.8,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Krijt op Vlak",
+    "voor": "#F2EFF7",
+    "achter": "#1C1926",
+    "ratio": 15.2,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Krijt op Hoog vlak",
+    "voor": "#F2EFF7",
+    "achter": "#272236",
+    "ratio": 13.5,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Leigrijs op Nacht (metadata)",
+    "voor": "#ABA5BA",
+    "achter": "#100E16",
+    "ratio": 8,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Leigrijs op Vlak",
+    "voor": "#ABA5BA",
+    "achter": "#1C1926",
+    "ratio": 7.3,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Zonnegeel op Nacht (kicker)",
+    "voor": "#FEBE00",
+    "achter": "#100E16",
+    "ratio": 11.5,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Zonnegeel op Vlak (links in footer)",
+    "voor": "#FEBE00",
+    "achter": "#1C1926",
+    "ratio": 10.3,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Oranje op Nacht",
+    "voor": "#FE8900",
+    "achter": "#100E16",
+    "ratio": 8,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Cyaan op Nacht",
+    "voor": "#03BBFB",
+    "achter": "#100E16",
+    "ratio": 8.7,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Cyaan op Vlak (leesclubsectie)",
+    "voor": "#03BBFB",
+    "achter": "#1C1926",
+    "ratio": 7.8,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Licht magenta op Nacht (links)",
+    "voor": "#F472E0",
+    "achter": "#100E16",
+    "ratio": 7.6,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Licht magenta op Vlak",
+    "voor": "#F472E0",
+    "achter": "#1C1926",
+    "ratio": 6.8,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Lichtpaars op Hoog vlak (tags)",
+    "voor": "#B99AE8",
+    "achter": "#272236",
+    "ratio": 6.5,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Licht koraal op Vlak (fout)",
+    "voor": "#FF6B5E",
+    "achter": "#1C1926",
+    "ratio": 6.2,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Wit op Magenta (primaire knop)",
+    "voor": "#FFFFFF",
+    "achter": "#D11AB6",
+    "ratio": 4.6,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Wit op Magenta hover",
+    "voor": "#FFFFFF",
+    "achter": "#B3149B",
+    "ratio": 6,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Nacht op Cyaan (leesclubknop)",
+    "voor": "#100E16",
+    "achter": "#03BBFB",
+    "ratio": 8.7,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Veldrand op Vlak (rand invoerveld)",
+    "voor": "#6E6782",
+    "achter": "#1C1926",
+    "ratio": 3.2,
+    "oordeel": "voldoet (≥ 3:1)"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Zonnegeel focusrand op Nacht",
+    "voor": "#FEBE00",
+    "achter": "#100E16",
+    "ratio": 11.5,
+    "oordeel": "voldoet (≥ 3:1)"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Magenta als tekst op Nacht",
+    "voor": "#D11AB6",
+    "achter": "#100E16",
+    "ratio": 4.1,
+    "oordeel": "alleen grote tekst"
+  },
+  {
+    "thema": "donker",
+    "combinatie": "Paars als tekst op Nacht",
+    "voor": "#7E55A8",
+    "achter": "#100E16",
+    "ratio": 3.4,
+    "oordeel": "alleen grote tekst"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Inkt op Wit (lopende tekst)",
+    "voor": "#1A1625",
+    "achter": "#FFFFFF",
+    "ratio": 17.7,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Inkt op Licht vlak",
+    "voor": "#1A1625",
+    "achter": "#F6F4F9",
+    "ratio": 16.2,
+    "oordeel": "AAA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Donker leigrijs op Wit",
+    "voor": "#5F5A6B",
+    "achter": "#FFFFFF",
+    "ratio": 6.6,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Donker leigrijs op Licht vlak",
+    "voor": "#5F5A6B",
+    "achter": "#F6F4F9",
+    "ratio": 6.1,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Diep magenta op Wit (links)",
+    "voor": "#A3128C",
+    "achter": "#FFFFFF",
+    "ratio": 6.9,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Paars op Licht hoog vlak (tags)",
+    "voor": "#7E55A8",
+    "achter": "#ECE8F3",
+    "ratio": 4.6,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Amber op Wit (kicker)",
+    "voor": "#8A5A00",
+    "achter": "#FFFFFF",
+    "ratio": 5.9,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Amber op Licht vlak",
+    "voor": "#8A5A00",
+    "achter": "#F6F4F9",
+    "ratio": 5.4,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Diep cyaan op Licht vlak (leesclubaccent)",
+    "voor": "#00699A",
+    "achter": "#F6F4F9",
+    "ratio": 5.5,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Wit op Diep cyaan (leesclubknop)",
+    "voor": "#FFFFFF",
+    "achter": "#00699A",
+    "ratio": 6,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Steenrood op Wit (fout)",
+    "voor": "#B3261E",
+    "achter": "#FFFFFF",
+    "ratio": 6.5,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Wit op Magenta (primaire knop)",
+    "voor": "#FFFFFF",
+    "achter": "#D11AB6",
+    "ratio": 4.6,
+    "oordeel": "AA"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Licht veldrand op Licht vlak",
+    "voor": "#8F899C",
+    "achter": "#F6F4F9",
+    "ratio": 3.1,
+    "oordeel": "voldoet (≥ 3:1)"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Amber focusrand op Wit",
+    "voor": "#8A5A00",
+    "achter": "#FFFFFF",
+    "ratio": 5.9,
+    "oordeel": "voldoet (≥ 3:1)"
+  },
+  {
+    "thema": "licht",
+    "combinatie": "Amber focusrand op Licht hoog vlak",
+    "voor": "#8A5A00",
+    "achter": "#ECE8F3",
+    "ratio": 4.9,
+    "oordeel": "voldoet (≥ 3:1)"
+  }
+]

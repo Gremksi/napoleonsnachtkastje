@@ -1,0 +1,989 @@
+{
+  "naam": "Napoleons Nachtkastje",
+  "kleuren": [
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Nacht",
+      "token": "kleur-nacht",
+      "hex": "#100E16",
+      "rgb": [
+        16,
+        14,
+        22
+      ],
+      "hsl": [
+        255,
+        22,
+        7
+      ],
+      "cmyk_indicatief": [
+        27,
+        36,
+        0,
+        91
+      ],
+      "gebruik": "Paginaachtergrond"
+    },
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Vlak",
+      "token": "kleur-vlak",
+      "hex": "#1C1926",
+      "rgb": [
+        28,
+        25,
+        38
+      ],
+      "hsl": [
+        254,
+        21,
+        12
+      ],
+      "cmyk_indicatief": [
+        26,
+        34,
+        0,
+        85
+      ],
+      "gebruik": "Kaarten, panelen, afwisselende secties"
+    },
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Hoog vlak",
+      "token": "kleur-vlak-hoog",
+      "hex": "#272236",
+      "rgb": [
+        39,
+        34,
+        54
+      ],
+      "hsl": [
+        255,
+        23,
+        17
+      ],
+      "cmyk_indicatief": [
+        28,
+        37,
+        0,
+        79
+      ],
+      "gebruik": "Hover, tags, statuslabels"
+    },
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Lijn",
+      "token": "kleur-lijn",
+      "hex": "#3A3449",
+      "rgb": [
+        58,
+        52,
+        73
+      ],
+      "hsl": [
+        257,
+        17,
+        25
+      ],
+      "cmyk_indicatief": [
+        21,
+        29,
+        0,
+        71
+      ],
+      "gebruik": "Scheidingslijnen, kaartranden"
+    },
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Veldrand",
+      "token": "kleur-veldrand",
+      "hex": "#6E6782",
+      "rgb": [
+        110,
+        103,
+        130
+      ],
+      "hsl": [
+        256,
+        12,
+        46
+      ],
+      "cmyk_indicatief": [
+        15,
+        21,
+        0,
+        49
+      ],
+      "gebruik": "Randen van invoervelden"
+    },
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Krijt",
+      "token": "kleur-krijt",
+      "hex": "#F2EFF7",
+      "rgb": [
+        242,
+        239,
+        247
+      ],
+      "hsl": [
+        262,
+        33,
+        95
+      ],
+      "cmyk_indicatief": [
+        2,
+        3,
+        0,
+        3
+      ],
+      "gebruik": "Tekst, koppen, logo"
+    },
+    {
+      "groep": "Basis (donker, standaard)",
+      "naam": "Leigrijs",
+      "token": "kleur-grijs",
+      "hex": "#ABA5BA",
+      "rgb": [
+        171,
+        165,
+        186
+      ],
+      "hsl": [
+        257,
+        13,
+        69
+      ],
+      "cmyk_indicatief": [
+        8,
+        11,
+        0,
+        27
+      ],
+      "gebruik": "Bijschriften, metadata"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Zonnegeel",
+      "token": "kleur-zonnegeel",
+      "hex": "#FEBE00",
+      "rgb": [
+        254,
+        190,
+        0
+      ],
+      "hsl": [
+        45,
+        100,
+        50
+      ],
+      "cmyk_indicatief": [
+        0,
+        25,
+        100,
+        0
+      ],
+      "gebruik": "Kickers, focusrand, cijfers"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Oranje",
+      "token": "kleur-oranje",
+      "hex": "#FE8900",
+      "rgb": [
+        254,
+        137,
+        0
+      ],
+      "hsl": [
+        32,
+        100,
+        50
+      ],
+      "cmyk_indicatief": [
+        0,
+        46,
+        100,
+        0
+      ],
+      "gebruik": "Verloop, accenten"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Koraal",
+      "token": "kleur-koraal",
+      "hex": "#FB372D",
+      "rgb": [
+        251,
+        55,
+        45
+      ],
+      "hsl": [
+        3,
+        96,
+        58
+      ],
+      "cmyk_indicatief": [
+        0,
+        78,
+        82,
+        2
+      ],
+      "gebruik": "Verloop"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Licht koraal",
+      "token": "kleur-koraal-licht",
+      "hex": "#FF6B5E",
+      "rgb": [
+        255,
+        107,
+        94
+      ],
+      "hsl": [
+        5,
+        100,
+        68
+      ],
+      "cmyk_indicatief": [
+        0,
+        58,
+        63,
+        0
+      ],
+      "gebruik": "Foutmeldingen (donker)"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Magenta",
+      "token": "kleur-magenta",
+      "hex": "#D11AB6",
+      "rgb": [
+        209,
+        26,
+        182
+      ],
+      "hsl": [
+        309,
+        78,
+        46
+      ],
+      "cmyk_indicatief": [
+        0,
+        88,
+        13,
+        18
+      ],
+      "gebruik": "Primaire knop"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Magenta hover",
+      "token": "kleur-magenta-hover",
+      "hex": "#B3149B",
+      "rgb": [
+        179,
+        20,
+        155
+      ],
+      "hsl": [
+        309,
+        80,
+        39
+      ],
+      "cmyk_indicatief": [
+        0,
+        89,
+        13,
+        30
+      ],
+      "gebruik": "Hover primaire knop"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Licht magenta",
+      "token": "kleur-magenta-licht",
+      "hex": "#F472E0",
+      "rgb": [
+        244,
+        114,
+        224
+      ],
+      "hsl": [
+        309,
+        86,
+        70
+      ],
+      "cmyk_indicatief": [
+        0,
+        53,
+        8,
+        4
+      ],
+      "gebruik": "Links (donker)"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Paars",
+      "token": "kleur-paars",
+      "hex": "#7E55A8",
+      "rgb": [
+        126,
+        85,
+        168
+      ],
+      "hsl": [
+        270,
+        33,
+        50
+      ],
+      "cmyk_indicatief": [
+        25,
+        49,
+        0,
+        34
+      ],
+      "gebruik": "Alleen in het verloop"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Lichtpaars",
+      "token": "kleur-paars-licht",
+      "hex": "#B99AE8",
+      "rgb": [
+        185,
+        154,
+        232
+      ],
+      "hsl": [
+        264,
+        63,
+        76
+      ],
+      "cmyk_indicatief": [
+        20,
+        34,
+        0,
+        9
+      ],
+      "gebruik": "Tags (donker)"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Cyaan",
+      "token": "kleur-cyaan",
+      "hex": "#03BBFB",
+      "rgb": [
+        3,
+        187,
+        251
+      ],
+      "hsl": [
+        195,
+        98,
+        50
+      ],
+      "cmyk_indicatief": [
+        99,
+        25,
+        0,
+        2
+      ],
+      "gebruik": "Leesclubaccent"
+    },
+    {
+      "groep": "Merkkleuren",
+      "naam": "Cyaan hover",
+      "token": "kleur-cyaan-hover",
+      "hex": "#5DD3FF",
+      "rgb": [
+        93,
+        211,
+        255
+      ],
+      "hsl": [
+        196,
+        100,
+        68
+      ],
+      "cmyk_indicatief": [
+        64,
+        17,
+        0,
+        0
+      ],
+      "gebruik": "Hover leesclubknop"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Wit",
+      "token": "licht-nacht",
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hsl": [
+        0,
+        0,
+        100
+      ],
+      "cmyk_indicatief": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "gebruik": "Achtergrond (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Licht vlak",
+      "token": "licht-vlak",
+      "hex": "#F6F4F9",
+      "rgb": [
+        246,
+        244,
+        249
+      ],
+      "hsl": [
+        264,
+        29,
+        97
+      ],
+      "cmyk_indicatief": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "gebruik": "Kaarten (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Licht hoog vlak",
+      "token": "licht-vlak-hoog",
+      "hex": "#ECE8F3",
+      "rgb": [
+        236,
+        232,
+        243
+      ],
+      "hsl": [
+        262,
+        31,
+        93
+      ],
+      "cmyk_indicatief": [
+        3,
+        5,
+        0,
+        5
+      ],
+      "gebruik": "Hover, tags (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Licht lijn",
+      "token": "licht-lijn",
+      "hex": "#E4E0EC",
+      "rgb": [
+        228,
+        224,
+        236
+      ],
+      "hsl": [
+        260,
+        24,
+        90
+      ],
+      "cmyk_indicatief": [
+        3,
+        5,
+        0,
+        7
+      ],
+      "gebruik": "Lijnen (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Licht veldrand",
+      "token": "licht-veldrand",
+      "hex": "#8F899C",
+      "rgb": [
+        143,
+        137,
+        156
+      ],
+      "hsl": [
+        259,
+        9,
+        57
+      ],
+      "cmyk_indicatief": [
+        8,
+        12,
+        0,
+        39
+      ],
+      "gebruik": "Veldranden (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Inkt",
+      "token": "licht-krijt",
+      "hex": "#1A1625",
+      "rgb": [
+        26,
+        22,
+        37
+      ],
+      "hsl": [
+        256,
+        25,
+        12
+      ],
+      "cmyk_indicatief": [
+        30,
+        41,
+        0,
+        85
+      ],
+      "gebruik": "Tekst (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Donker leigrijs",
+      "token": "licht-grijs",
+      "hex": "#5F5A6B",
+      "rgb": [
+        95,
+        90,
+        107
+      ],
+      "hsl": [
+        258,
+        9,
+        39
+      ],
+      "cmyk_indicatief": [
+        11,
+        16,
+        0,
+        58
+      ],
+      "gebruik": "Metadata (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Diep magenta",
+      "token": "licht-magenta-licht",
+      "hex": "#A3128C",
+      "rgb": [
+        163,
+        18,
+        140
+      ],
+      "hsl": [
+        310,
+        80,
+        35
+      ],
+      "cmyk_indicatief": [
+        0,
+        89,
+        14,
+        36
+      ],
+      "gebruik": "Links (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Diep cyaan",
+      "token": "licht-leesclub",
+      "hex": "#00699A",
+      "rgb": [
+        0,
+        105,
+        154
+      ],
+      "hsl": [
+        199,
+        100,
+        30
+      ],
+      "cmyk_indicatief": [
+        100,
+        32,
+        0,
+        40
+      ],
+      "gebruik": "Leesclubknop en -accent (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Diep cyaan hover",
+      "token": "licht-leesclub-hover",
+      "hex": "#005580",
+      "rgb": [
+        0,
+        85,
+        128
+      ],
+      "hsl": [
+        200,
+        100,
+        25
+      ],
+      "cmyk_indicatief": [
+        100,
+        34,
+        0,
+        50
+      ],
+      "gebruik": "Hover leesclubknop (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Amber",
+      "token": "licht-accent-geel",
+      "hex": "#8A5A00",
+      "rgb": [
+        138,
+        90,
+        0
+      ],
+      "hsl": [
+        39,
+        100,
+        27
+      ],
+      "cmyk_indicatief": [
+        0,
+        35,
+        100,
+        46
+      ],
+      "gebruik": "Kickers, cijfers (licht)"
+    },
+    {
+      "groep": "Lichte weergave",
+      "naam": "Steenrood",
+      "token": "licht-fout",
+      "hex": "#B3261E",
+      "rgb": [
+        179,
+        38,
+        30
+      ],
+      "hsl": [
+        3,
+        71,
+        41
+      ],
+      "cmyk_indicatief": [
+        0,
+        79,
+        83,
+        30
+      ],
+      "gebruik": "Foutmeldingen (licht)"
+    }
+  ],
+  "verlopen": {
+    "merk": "linear-gradient(120deg, #FEBE00 0%, #FE8900 22%, #FB372D 42%, #D11AB6 68%, #7E55A8 85%, #03BBFB 100%)",
+    "leesclub": "linear-gradient(120deg, #D11AB6 0%, #7E55A8 45%, #03BBFB 100%)"
+  },
+  "contrast": [
+    {
+      "thema": "donker",
+      "combinatie": "Krijt op Nacht (lopende tekst)",
+      "voor": "#F2EFF7",
+      "achter": "#100E16",
+      "ratio": 16.8,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Krijt op Vlak",
+      "voor": "#F2EFF7",
+      "achter": "#1C1926",
+      "ratio": 15.2,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Krijt op Hoog vlak",
+      "voor": "#F2EFF7",
+      "achter": "#272236",
+      "ratio": 13.5,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Leigrijs op Nacht (metadata)",
+      "voor": "#ABA5BA",
+      "achter": "#100E16",
+      "ratio": 8,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Leigrijs op Vlak",
+      "voor": "#ABA5BA",
+      "achter": "#1C1926",
+      "ratio": 7.3,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Zonnegeel op Nacht (kicker)",
+      "voor": "#FEBE00",
+      "achter": "#100E16",
+      "ratio": 11.5,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Zonnegeel op Vlak (links in footer)",
+      "voor": "#FEBE00",
+      "achter": "#1C1926",
+      "ratio": 10.3,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Oranje op Nacht",
+      "voor": "#FE8900",
+      "achter": "#100E16",
+      "ratio": 8,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Cyaan op Nacht",
+      "voor": "#03BBFB",
+      "achter": "#100E16",
+      "ratio": 8.7,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Cyaan op Vlak (leesclubsectie)",
+      "voor": "#03BBFB",
+      "achter": "#1C1926",
+      "ratio": 7.8,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Licht magenta op Nacht (links)",
+      "voor": "#F472E0",
+      "achter": "#100E16",
+      "ratio": 7.6,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Licht magenta op Vlak",
+      "voor": "#F472E0",
+      "achter": "#1C1926",
+      "ratio": 6.8,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Lichtpaars op Hoog vlak (tags)",
+      "voor": "#B99AE8",
+      "achter": "#272236",
+      "ratio": 6.5,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Licht koraal op Vlak (fout)",
+      "voor": "#FF6B5E",
+      "achter": "#1C1926",
+      "ratio": 6.2,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Wit op Magenta (primaire knop)",
+      "voor": "#FFFFFF",
+      "achter": "#D11AB6",
+      "ratio": 4.6,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Wit op Magenta hover",
+      "voor": "#FFFFFF",
+      "achter": "#B3149B",
+      "ratio": 6,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Nacht op Cyaan (leesclubknop)",
+      "voor": "#100E16",
+      "achter": "#03BBFB",
+      "ratio": 8.7,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Veldrand op Vlak (rand invoerveld)",
+      "voor": "#6E6782",
+      "achter": "#1C1926",
+      "ratio": 3.2,
+      "oordeel": "voldoet (≥ 3:1)"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Zonnegeel focusrand op Nacht",
+      "voor": "#FEBE00",
+      "achter": "#100E16",
+      "ratio": 11.5,
+      "oordeel": "voldoet (≥ 3:1)"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Magenta als tekst op Nacht",
+      "voor": "#D11AB6",
+      "achter": "#100E16",
+      "ratio": 4.1,
+      "oordeel": "alleen grote tekst"
+    },
+    {
+      "thema": "donker",
+      "combinatie": "Paars als tekst op Nacht",
+      "voor": "#7E55A8",
+      "achter": "#100E16",
+      "ratio": 3.4,
+      "oordeel": "alleen grote tekst"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Inkt op Wit (lopende tekst)",
+      "voor": "#1A1625",
+      "achter": "#FFFFFF",
+      "ratio": 17.7,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Inkt op Licht vlak",
+      "voor": "#1A1625",
+      "achter": "#F6F4F9",
+      "ratio": 16.2,
+      "oordeel": "AAA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Donker leigrijs op Wit",
+      "voor": "#5F5A6B",
+      "achter": "#FFFFFF",
+      "ratio": 6.6,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Donker leigrijs op Licht vlak",
+      "voor": "#5F5A6B",
+      "achter": "#F6F4F9",
+      "ratio": 6.1,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Diep magenta op Wit (links)",
+      "voor": "#A3128C",
+      "achter": "#FFFFFF",
+      "ratio": 6.9,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Paars op Licht hoog vlak (tags)",
+      "voor": "#7E55A8",
+      "achter": "#ECE8F3",
+      "ratio": 4.6,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Amber op Wit (kicker)",
+      "voor": "#8A5A00",
+      "achter": "#FFFFFF",
+      "ratio": 5.9,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Amber op Licht vlak",
+      "voor": "#8A5A00",
+      "achter": "#F6F4F9",
+      "ratio": 5.4,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Diep cyaan op Licht vlak (leesclubaccent)",
+      "voor": "#00699A",
+      "achter": "#F6F4F9",
+      "ratio": 5.5,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Wit op Diep cyaan (leesclubknop)",
+      "voor": "#FFFFFF",
+      "achter": "#00699A",
+      "ratio": 6,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Steenrood op Wit (fout)",
+      "voor": "#B3261E",
+      "achter": "#FFFFFF",
+      "ratio": 6.5,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Wit op Magenta (primaire knop)",
+      "voor": "#FFFFFF",
+      "achter": "#D11AB6",
+      "ratio": 4.6,
+      "oordeel": "AA"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Licht veldrand op Licht vlak",
+      "voor": "#8F899C",
+      "achter": "#F6F4F9",
+      "ratio": 3.1,
+      "oordeel": "voldoet (≥ 3:1)"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Amber focusrand op Wit",
+      "voor": "#8A5A00",
+      "achter": "#FFFFFF",
+      "ratio": 5.9,
+      "oordeel": "voldoet (≥ 3:1)"
+    },
+    {
+      "thema": "licht",
+      "combinatie": "Amber focusrand op Licht hoog vlak",
+      "voor": "#8A5A00",
+      "achter": "#ECE8F3",
+      "ratio": 4.9,
+      "oordeel": "voldoet (≥ 3:1)"
+    }
+  ]
+}

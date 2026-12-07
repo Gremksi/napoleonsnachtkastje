@@ -1,0 +1,34 @@
+GIMP Palette
+Name: Napoleons Nachtkastje
+Columns: 6
+#
+ 16  14  22	Nacht #100E16
+ 28  25  38	Vlak #1C1926
+ 39  34  54	Hoog vlak #272236
+ 58  52  73	Lijn #3A3449
+110 103 130	Veldrand #6E6782
+242 239 247	Krijt #F2EFF7
+171 165 186	Leigrijs #ABA5BA
+254 190   0	Zonnegeel #FEBE00
+254 137   0	Oranje #FE8900
+251  55  45	Koraal #FB372D
+255 107  94	Licht koraal #FF6B5E
+209  26 182	Magenta #D11AB6
+179  20 155	Magenta hover #B3149B
+244 114 224	Licht magenta #F472E0
+126  85 168	Paars #7E55A8
+185 154 232	Lichtpaars #B99AE8
+  3 187 251	Cyaan #03BBFB
+ 93 211 255	Cyaan hover #5DD3FF
+255 255 255	Wit #FFFFFF
+246 244 249	Licht vlak #F6F4F9
+236 232 243	Licht hoog vlak #ECE8F3
+228 224 236	Licht lijn #E4E0EC
+143 137 156	Licht veldrand #8F899C
+ 26  22  37	Inkt #1A1625
+ 95  90 107	Donker leigrijs #5F5A6B
+163  18 140	Diep magenta #A3128C
+  0 105 154	Diep cyaan #00699A
+  0  85 128	Diep cyaan hover #005580
+138  90   0	Amber #8A5A00
+179  38  30	Steenrood #B3261E
