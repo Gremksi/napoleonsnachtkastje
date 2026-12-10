@@ -289,39 +289,20 @@
       if (!adres) { zetFout('Dit veld hebben we nodig om contact met je op te nemen.'); email.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adres)) { zetFout('Dit lijkt geen geldig e-mailadres.'); email.focus(); return; }
       zetFout('');
-      const onderwerp = 'Aanmelding leesclub De Leestafel';
-      const { adres: mailadres, mailto } = window.nnContact;
-      const toonMelding = (html, isFout) => {
-        meldingtekst.innerHTML = html;
-        melding.classList.toggle('melding--fout', isFout);
-        melding.classList.remove('zichtbaar'); void melding.offsetWidth; melding.classList.add('zichtbaar');
-        melding.focus({ preventScroll: true });
-      };
-      const knop = form.querySelector('button[type="submit"]');
-      knop.disabled = true;
-      knop.textContent = 'Bezig met versturen…';
-      fetch('https://formsubmit.co/ajax/' + mailadres(), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: `Nieuwe aanmelding leesclub${naam ? ': ' + naam : ''}`,
-          _replyto: adres,
-          _template: 'table',
-          _captcha: 'false',
-          'Voornaam': naam || '-',
-          'E-mailadres': adres,
-          'Bericht': 'Is geïnteresseerd in de leesclub en wil graag kennismaken.'
-        })
-      })
-        .then(r => r.json().then(j => { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }))
-        .then(() => {
-          form.reset();
-          toonMelding('Dank je! Je aanmelding is binnen. We nemen zo snel mogelijk contact met je op.', false);
-        })
-        .catch(() => {
-          toonMelding(`Het versturen is niet gelukt. Probeer het later opnieuw, of mail ons via <a class="link" href="${mailto(onderwerp)}">${mailadres()}</a>.`, true);
-        })
-        .finally(() => { knop.disabled = false; knop.textContent = 'Aanmelden'; });
+      // Aanmelding naar de mailbox van de leesclub; gaat op de achtergrond (zie js/contact.js)
+      window.nnContact.verstuur({
+        _subject: `Nieuwe aanmelding leesclub${naam ? ': ' + naam : ''}`,
+        _replyto: adres,
+        _template: 'table',
+        _captcha: 'false',
+        'Voornaam': naam || '-',
+        'E-mailadres': adres,
+        'Bericht': 'Is geïnteresseerd in de leesclub en wil graag kennismaken.'
+      });
+      form.reset();
+      meldingtekst.innerHTML = 'Dank je! Je aanmelding is binnen. We nemen zo snel mogelijk contact met je op.';
+      melding.classList.remove('zichtbaar'); void melding.offsetWidth; melding.classList.add('zichtbaar');
+      melding.focus({ preventScroll: true });
     });
   })();
   </script>
