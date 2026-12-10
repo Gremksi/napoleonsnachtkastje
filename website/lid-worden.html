@@ -154,7 +154,7 @@
         <form class="paneel grid gap-r4" id="interesseformulier" novalidate aria-labelledby="interesse-kop">
           <div>
             <h3 class="h3" id="interesse-kop">Ik ben geïnteresseerd</h3>
-            <p class="hulp mt-r1">Je mailprogramma opent met een kant-en-klaar bericht. Jij drukt op verzenden, wij nemen contact op.</p>
+            <p class="hulp mt-r1">Laat je e-mailadres achter, dan nemen wij contact met je op.</p>
           </div>
 
           <div class="melding" id="melding" role="status" tabindex="-1">
@@ -271,8 +271,7 @@
     menuknop.addEventListener('click', () => { const open = menu.classList.toggle('open'); menuknop.setAttribute('aria-expanded', String(open)); });
     $$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); menuknop.setAttribute('aria-expanded', 'false'); }));
 
-    /* Interesseformulier: opent het mailprogramma met een ingevuld bericht.
-       Wil je aanmeldingen automatisch ontvangen, koppel dan een formulierdienst of spreadsheet. */
+    /* Interesseformulier: stuurt de aanmelding direct naar de mailbox van de leesclub (via FormSubmit). */
     const form = $('#interesseformulier'), email = $('#email'), fout = $('#email-fout');
     const melding = $('#melding'), meldingtekst = $('#meldingtekst');
     const foutIcoon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>';
@@ -291,12 +290,38 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adres)) { zetFout('Dit lijkt geen geldig e-mailadres.'); email.focus(); return; }
       zetFout('');
       const onderwerp = 'Aanmelding leesclub De Leestafel';
-      const tekst = `Hallo,\n\nIk ben geïnteresseerd in de leesclub en maak graag kennis.\nJe kunt me bereiken op: ${adres}\n\nGroet,\n${naam || ''}`;
       const { adres: mailadres, mailto } = window.nnContact;
-      window.location.href = mailto(onderwerp, tekst);
-      meldingtekst.innerHTML = `Je mailprogramma opent nu met een kant-en-klaar bericht. Verstuur het, dan nemen we contact met je op. Opent er niets? Mail dan naar <a class="link" href="${mailto(onderwerp)}">${mailadres()}</a>.`;
-      melding.classList.remove('zichtbaar'); void melding.offsetWidth; melding.classList.add('zichtbaar');
-      melding.focus({ preventScroll: true });
+      const toonMelding = (html, isFout) => {
+        meldingtekst.innerHTML = html;
+        melding.classList.toggle('melding--fout', isFout);
+        melding.classList.remove('zichtbaar'); void melding.offsetWidth; melding.classList.add('zichtbaar');
+        melding.focus({ preventScroll: true });
+      };
+      const knop = form.querySelector('button[type="submit"]');
+      knop.disabled = true;
+      knop.textContent = 'Bezig met versturen…';
+      fetch('https://formsubmit.co/ajax/' + mailadres(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Nieuwe aanmelding leesclub${naam ? ': ' + naam : ''}`,
+          _replyto: adres,
+          _template: 'table',
+          _captcha: 'false',
+          'Voornaam': naam || '-',
+          'E-mailadres': adres,
+          'Bericht': 'Is geïnteresseerd in de leesclub en wil graag kennismaken.'
+        })
+      })
+        .then(r => r.json().then(j => { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }))
+        .then(() => {
+          form.reset();
+          toonMelding('Dank je! Je aanmelding is binnen. We nemen zo snel mogelijk contact met je op.', false);
+        })
+        .catch(() => {
+          toonMelding(`Het versturen is niet gelukt. Probeer het later opnieuw, of mail ons via <a class="link" href="${mailto(onderwerp)}">${mailadres()}</a>.`, true);
+        })
+        .finally(() => { knop.disabled = false; knop.textContent = 'Aanmelden'; });
     });
   })();
   </script>

@@ -509,8 +509,8 @@
     }
 
     /* ---------- Leesclub: stapel en formulier ----------
-       Demo: voorstellen worden in deze browser bewaard (localStorage).
-       Voor echt gebruik is een backend nodig (spreadsheet of database). */
+       Voorstellen gaan per mail naar de leesclub (FormSubmit) en worden daarnaast
+       in deze browser bewaard (localStorage) om de stapel te tonen. */
     const OPSLAG = 'nn-leestafel-voorstellen';
     const laad = () => { try { return JSON.parse(localStorage.getItem(OPSLAG)) || []; } catch (e) { return []; } };
     const bewaar = (lijst) => { try { localStorage.setItem(OPSLAG, JSON.stringify(lijst)); } catch (e) {} };
@@ -597,12 +597,39 @@
         return;
       }
 
-      lijst.push({ ...v, datum: new Date().toISOString() });
-      bewaar(lijst);
-      form.reset();
-      $('#waarom-teller').textContent = '0 / 500';
-      toonStapel();
-      toonMelding('Dank je! Je voorstel ligt op de stapel. We hopen voor je dat het geen 900 pagina\'s telt.');
+      // Voorstel echt versturen naar de mailbox van de leesclub (via FormSubmit)
+      const knop = form.querySelector('button[type="submit"]');
+      knop.disabled = true;
+      knop.textContent = 'Bezig met versturen…';
+      const { adres, mailto } = window.nnContact;
+      fetch('https://formsubmit.co/ajax/' + adres(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Nieuw boek aangedragen: ${v.titel}`,
+          _replyto: v.email,
+          _template: 'table',
+          _captcha: 'false',
+          'Titel': v.titel, 'Auteur': v.auteur, 'Jaar': v.jaar || '-', 'Pagina\'s': v.paginas || '-',
+          'Periode': v.periode, 'Regio': v.regio || '-', 'Taal': v.taal,
+          'Verkrijgbaar via': v.via.join(', ') || '-', 'Waarom dit boek': v.waarom,
+          'Voornaam': v.voornaam, 'E-mailadres': v.email
+        })
+      })
+        .then(r => r.json().then(j => { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }))
+        .then(() => {
+          lijst.push({ ...v, datum: new Date().toISOString() });
+          bewaar(lijst);
+          form.reset();
+          $('#waarom-teller').textContent = '0 / 500';
+          toonStapel();
+          toonMelding('Dank je! Je voorstel ligt op de stapel. We hopen voor je dat het geen 900 pagina\'s telt.');
+        })
+        .catch(() => {
+          const tekst = `Titel: ${v.titel}\nAuteur: ${v.auteur}\nPeriode: ${v.periode}\nTaal: ${v.taal}\n\nWaarom dit boek:\n${v.waarom}\n\n${v.voornaam}`;
+          toonMelding(`Het versturen is niet gelukt. Probeer het later opnieuw, of <a class="link" href="${mailto('Boek aandragen: ' + v.titel, tekst)}">mail je voorstel</a> naar ${adres()}.`, true);
+        })
+        .finally(() => { knop.disabled = false; knop.textContent = 'Boek aandragen'; });
     });
 
     // Fout weghalen zodra iemand het veld invult
