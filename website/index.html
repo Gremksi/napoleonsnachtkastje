@@ -510,8 +510,18 @@
 
     /* ---------- Leesclub: stapel en formulier ----------
        Voorstellen gaan per mail naar de leesclub (FormSubmit) en worden daarnaast
-       in deze browser bewaard (localStorage) om de stapel te tonen. */
-    const OPSLAG = 'nn-leestafel-voorstellen';
+       in deze browser bewaard (localStorage) om de stapel te tonen.
+       VAST: voorstellen die de redactie op de stapel heeft gelegd; die ziet iedereen.
+       Nieuwe echte voorstellen komen per mail binnen: voeg ze hier toe. */
+    const VAST = [
+      { titel: 'The Rise and Fall of Ancient Egypt', auteur: 'Toby Wilkinson', jaar: '2010', paginas: '', periode: 'Oudheid',
+        waarom: 'Drieduizend jaar farao\'s in één boek, van de eerste koningen tot Cleopatra. Wilkinson vertelt het als een verhaal over macht, en dat maakt het meer dan een rondleiding langs piramides.',
+        voornaam: 'Rommeke' },
+      { titel: 'Catherine de Medici', auteur: 'Leonie Frieda', jaar: '2003', paginas: '', periode: 'Vroegmoderne tijd (1500–1800)',
+        waarom: 'Een biografie van de Florentijnse koopmansdochter die koningin van Frankrijk werd en het land door de godsdienstoorlogen loodste. Frieda laat zien dat er meer achter zit dan de zwarte legende.',
+        voornaam: 'Sandra' }
+    ];
+    const OPSLAG = 'nn-leestafel-voorstellen-v2';
     const laad = () => { try { return JSON.parse(localStorage.getItem(OPSLAG)) || []; } catch (e) { return []; } };
     const bewaar = (lijst) => { try { localStorage.setItem(OPSLAG, JSON.stringify(lijst)); } catch (e) {} };
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -519,7 +529,7 @@
 
     const stapel = $('#stapel');
     const toonStapel = () => {
-      const lijst = laad();
+      const lijst = [...VAST, ...laad()];
       $('#stapelteller').textContent = lijst.length ? (lijst.length === 1 ? 'Eén voorstel' : `${lijst.length} voorstellen`) : '';
       if (!lijst.length) {
         stapel.innerHTML = `<div class="stapel-leeg sm:col-span-2 lg:col-span-3"><p>De stapel is nog leeg. Iemand moet de eerste zijn: waarom jij niet?</p><a href="#aandragen" class="knop knop--leesclub mt-r3">Boek aandragen</a></div>`;
@@ -585,7 +595,7 @@
       }
 
       const lijst = laad();
-      const dubbel = lijst.find(x => norm(x.titel) === norm(v.titel));
+      const dubbel = [...VAST, ...lijst].find(x => norm(x.titel) === norm(v.titel));
       if (dubbel || bestaandeTitels.includes(norm(v.titel))) {
         const wie = dubbel ? esc(dubbel.voornaam) : 'de redactie';
         toonMelding(`Dit boek is al aangedragen door ${wie}. Goede smaak komt kennelijk vaker voor. Je kunt het wel een stem geven.`, true);
