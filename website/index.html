@@ -321,9 +321,6 @@
                 <label for="jaar">Jaar van verschijnen <span class="optioneel">(optioneel)</span></label>
                 <input class="invoer" id="jaar" name="jaar" type="number" inputmode="numeric" min="1000" max="2100">
               </div>
-            </div>
-
-            <div class="grid gap-r4 sm:grid-cols-2">
               <div class="veld">
                 <label for="periode">Periode</label>
                 <select class="invoer" id="periode" name="periode" required aria-describedby="periode-fout">
@@ -337,19 +334,6 @@
                   <option>Overspant meerdere periodes</option>
                 </select>
                 <p class="fout" id="periode-fout"></p>
-              </div>
-              <div class="veld">
-                <label for="regio">Regio <span class="optioneel">(optioneel)</span></label>
-                <select class="invoer" id="regio" name="regio">
-                  <option value="">Kies een regio</option>
-                  <option>Nederland &amp; België</option>
-                  <option>Europa</option>
-                  <option>Midden-Oosten</option>
-                  <option>Azië</option>
-                  <option>Afrika</option>
-                  <option>Amerika's</option>
-                  <option>Wereldwijd</option>
-                </select>
               </div>
             </div>
 
@@ -565,7 +549,7 @@
       const v = {
         titel: (d.get('titel') || '').trim(), auteur: (d.get('auteur') || '').trim(),
         jaar: (d.get('jaar') || '').trim(),
-        periode: d.get('periode') || '', regio: d.get('regio') || '', taal: d.get('taal') || '',
+        periode: d.get('periode') || '', taal: d.get('taal') || '',
         waarom: (d.get('waarom') || '').trim(),
         voornaam: (d.get('voornaam') || '').trim(), email: (d.get('email') || '').trim()
       };
@@ -600,7 +584,7 @@
         _template: 'table',
         _captcha: 'false',
         'Titel': v.titel, 'Auteur': v.auteur, 'Jaar': v.jaar || '-',
-        'Periode': v.periode, 'Regio': v.regio || '-', 'Taal': v.taal,
+        'Periode': v.periode, 'Taal': v.taal,
         'Waarom dit boek': v.waarom,
         'Voornaam': v.voornaam, 'E-mailadres': v.email
       });
