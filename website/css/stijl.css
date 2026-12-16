@@ -128,7 +128,8 @@ a.link:active { opacity: 0.8; }
 .nav a, .menu a { color: var(--kleur-krijt); text-decoration: none; padding: 12px var(--ruimte-3); border-radius: var(--radius); display: inline-flex; align-items: center; min-height: 44px; }
 .nav a:hover, .menu a:hover { background: var(--kleur-vlak-hoog); }
 .nav a:active, .menu a:active { transform: scale(0.97); }
-.nav a.nav--leesclub { color: var(--leesclub-accent); }
+.nav a.nav--leesclub { background: var(--kleur-magenta); color: #fff; }
+.nav a.nav--leesclub:hover { background: var(--kleur-magenta-hover); }
 
 .icoonknop { width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: var(--radius); border: 1px solid var(--kleur-lijn); background: transparent; color: var(--kleur-krijt); cursor: pointer; transition: transform .25s var(--veer); }
 .icoonknop:hover { background: var(--kleur-vlak-hoog); }

@@ -251,7 +251,7 @@ const soc = await map('social');
     <div style="position:absolute;inset:0 0 auto 0;height:8px;background:${VERLOOP_MERK}"></div>
     <img src="${dataSvg(svg.verloop)}" width="330" height="330" style="position:absolute;right:80px;top:150px">
     <div style="position:absolute;left:80px;top:96px;width:680px">
-      <div style="font:400 28px/1.2 'Bebas Neue';letter-spacing:.08em;color:#FEBE00">Geschiedenisboeken · Leesclub Amstelveen</div>
+      <div style="font:400 28px/1.2 'Bebas Neue';letter-spacing:.08em;color:#FEBE00">Gratis leesclub · Geschiedenisboeken · Amsterdam</div>
       <div style="font:400 112px/0.95 'Bebas Neue';letter-spacing:.01em;text-transform:uppercase;margin-top:14px">Geschiedenis die je wilt uitlezen</div>
       <div style="font:italic 400 26px/1.45 Literata;color:#ABA5BA;margin-top:22px">Leesvoer voor lange avonden op Sint-Helena.</div></div>
     <div style="position:absolute;left:80px;bottom:56px;display:flex;align-items:center;gap:14px">
