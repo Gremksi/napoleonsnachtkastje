@@ -22,7 +22,7 @@
   --kleur-cyaan: #03BBFB;
   --kleur-cyaan-hover: #5DD3FF;
 
-  /* Leesclub: knop en tekstaccent (wisselt in licht thema) */
+  /* Leesclub: knop en tekstaccent */
   --leesclub-knop: var(--kleur-cyaan);
   --leesclub-knop-hover: var(--kleur-cyaan-hover);
   --leesclub-knop-tekst: #100E16;
@@ -45,28 +45,6 @@
   --breedte-tekst: 68ch;
   --breedte-pagina: 1200px;
   --veer: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-[data-thema="licht"] {
-  color-scheme: light;
-  --kleur-nacht: #FFFFFF;
-  --kleur-vlak: #F6F4F9;
-  --kleur-vlak-hoog: #ECE8F3;
-  --kleur-lijn: #E4E0EC;
-  --kleur-veldrand: #8F899C;
-  --kleur-krijt: #1A1625;
-  --kleur-grijs: #5F5A6B;
-  --kleur-magenta-licht: #A3128C;
-  --kleur-paars-licht: #7E55A8;
-  /* In licht nooit geel, oranje, koraal of cyaan als tekst */
-  --leesclub-knop: #00699A;
-  --leesclub-knop-hover: #005580;
-  --leesclub-knop-tekst: #FFFFFF;
-  --leesclub-accent: #00699A;
-  --accent-geel: #8A5A00;
-  --fout-tekst: #B3261E;
-  /* Zonnegeel haalt op wit maar 1,7:1; amber 5,9:1 */
-  --focus-rand: #8A5A00;
 }
 
 /* ---------- Basis ---------- */
@@ -135,9 +113,6 @@ a.link:active { opacity: 0.8; }
 .icoonknop:hover { background: var(--kleur-vlak-hoog); }
 .icoonknop:active { transform: scale(0.92); }
 .icoonknop svg { width: 20px; height: 20px; }
-.icoon-zon { display: none; }
-[data-thema="licht"] .icoon-zon { display: block; }
-[data-thema="licht"] .icoon-maan { display: none; }
 .menuknop { display: inline-grid; }
 @media (min-width: 960px) { .menuknop { display: none; } }
 .menu { display: none; border-top: 1px solid var(--kleur-lijn); padding-block: var(--ruimte-2); font: 500 16px/1.2 var(--font-ui); }
@@ -170,7 +145,6 @@ a.link:active { opacity: 0.8; }
     radial-gradient(circle at 60% 50%, #D11AB6 0, transparent 42%),
     radial-gradient(circle at 75% 25%, #03BBFB 0, transparent 35%);
   animation: zweef 18s ease-in-out infinite alternate; }
-[data-thema="licht"] .hero__gloed { opacity: 0.3; }
 @keyframes zweef { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-40px,30px,0) scale(1.06); } }
 .hero__tagline { font-style: italic; color: var(--kleur-grijs); }
 

@@ -6,7 +6,7 @@
   <title>Lid worden van de leesclub · Napoleons Nachtkastje</title>
   <meta name="description" content="De Leestafel is een geschiedenisleesclub in Amsterdam. Zeven boeken per jaar, maximaal zes deelnemers per groep. Laat je e-mailadres achter en schuif aan.">
 
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#100E16">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -29,9 +29,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 
-  <script>
-    try { if (localStorage.getItem('nn-thema') === 'licht') document.documentElement.dataset.thema = 'licht'; } catch (e) {}
-  </script>
 
   <!-- Tailwind via CDN: alleen voor ontwikkeling. Compileer Tailwind vóór livegang. -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -77,11 +74,6 @@
         </nav>
 
         <div class="flex items-center gap-r2">
-          <button type="button" class="icoonknop" id="themaknop" aria-pressed="false">
-            <span class="sr-only" id="themalabel">Lichte weergave aanzetten</span>
-            <svg class="icoon-maan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-            <svg class="icoon-zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          </button>
           <button type="button" class="icoonknop menuknop" id="menuknop" aria-expanded="false" aria-controls="menu">
             <span class="sr-only">Menu</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -254,18 +246,6 @@
   (() => {
     const $ = (s, el = document) => el.querySelector(s);
     const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-    /* Thema-schakelaar */
-    const html = document.documentElement, themaknop = $('#themaknop'), themalabel = $('#themalabel');
-    const zetThema = (licht) => {
-      if (licht) html.dataset.thema = 'licht'; else delete html.dataset.thema;
-      themaknop.setAttribute('aria-pressed', String(licht));
-      themalabel.textContent = licht ? 'Donkere weergave aanzetten' : 'Lichte weergave aanzetten';
-      $('meta[name="theme-color"]').content = licht ? '#FFFFFF' : '#100E16';
-      try { localStorage.setItem('nn-thema', licht ? 'licht' : 'donker'); } catch (e) {}
-    };
-    zetThema(html.dataset.thema === 'licht');
-    themaknop.addEventListener('click', () => zetThema(html.dataset.thema !== 'licht'));
 
     /* Mobiel menu */
     const menuknop = $('#menuknop'), menu = $('#menu');
